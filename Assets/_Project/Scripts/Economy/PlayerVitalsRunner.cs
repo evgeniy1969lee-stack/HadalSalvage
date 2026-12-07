@@ -107,6 +107,11 @@ namespace HadalSalvage.Economy
             return _model != null && _model.RepairSuitLeak();
         }
 
+        public bool RepairVisor(int stages = int.MaxValue)
+        {
+            return _model != null && _model.RepairVisor(stages);
+        }
+
         public void RefillOxygen(float amount)
         {
             if (_model != null)

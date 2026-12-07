@@ -143,6 +143,8 @@ namespace HadalSalvage.Generation
 
                 if (Application.isPlaying)
                 {
+                    obj.SetActive(false);
+                    obj.transform.SetParent(null);
                     Destroy(obj);
                 }
                 else

@@ -134,6 +134,27 @@ namespace HadalSalvage.Tests.EditMode
         }
 
         [Test]
+        public void BreathHoldRecovery_PublishesPanicDecayThroughZero()
+        {
+            var cfg = PlayerVitalsConfig.CreateDefault();
+            var model = new PlayerVitalsModel(cfg);
+            var idle = new PlayerExertionState(1f, 0f, false, false);
+
+            Assert.That(model.SetBreathHold(true), Is.True);
+            model.Tick(cfg.breathHoldBreakSeconds, idle);
+
+            var recoveryEvents = new System.Collections.Generic.List<(bool Holding, float Panic)>();
+            PlayerVitalsEvents.OnBreathHoldState += (holding, panic) => recoveryEvents.Add((holding, panic));
+
+            model.Tick(0.125f, idle);
+            model.Tick(0.125f, idle);
+            model.Tick(0.375f, idle);
+            model.Tick(0.125f, idle);
+
+            Assert.That(recoveryEvents, Is.EqualTo(new[] { (false, 0.75f), (false, 0.5f), (false, 0f) }));
+        }
+
+        [Test]
         public void OxygenReachingZero_TriggersDeathOnce()
         {
             var cfg = PlayerVitalsConfig.CreateDefault();

@@ -208,10 +208,15 @@ namespace HadalSalvage.Economy
             }
             else
             {
-                if (_breathHoldSeconds > 0f || _breathPanic > 0f)
+                if (_breathHoldSeconds > 0f)
                 {
                     _breathHoldSeconds = Mathf.Max(0f, _breathHoldSeconds - deltaTime * 2f);
+                }
+
+                if (_breathPanic > 0f)
+                {
                     _breathPanic = Mathf.Max(0f, _breathPanic - deltaTime * 2f);
+                    PublishBreathHoldState(false, _breathPanic);
                 }
 
                 ConsumeOxygen(drainRate * deltaTime);
