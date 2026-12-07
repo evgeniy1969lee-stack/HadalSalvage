@@ -1,0 +1,19 @@
+{
+  "name": "HadalSalvage.EditorTools",
+  "rootNamespace": "HadalSalvage.EditorTools",
+  "references": [
+    "HadalSalvage.Core",
+    "HadalSalvage.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

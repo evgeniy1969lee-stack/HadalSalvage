@@ -1,0 +1,16 @@
+{
+  "name": "HadalSalvage.Runtime",
+  "rootNamespace": "HadalSalvage",
+  "references": [
+    "HadalSalvage.Core"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
