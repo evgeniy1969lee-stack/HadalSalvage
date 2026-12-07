@@ -2,7 +2,8 @@
   "name": "HadalSalvage.Runtime",
   "rootNamespace": "HadalSalvage",
   "references": [
-    "HadalSalvage.Core"
+    "HadalSalvage.Core",
+    "Unity.AI.Navigation"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

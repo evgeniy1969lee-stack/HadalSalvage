@@ -4,6 +4,7 @@
   "references": [
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner",
+    "Unity.AI.Navigation",
     "HadalSalvage.Core",
     "HadalSalvage.Runtime"
   ],
