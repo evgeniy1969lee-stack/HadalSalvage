@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using HadalSalvage.Core.Data;
+using HadalSalvage.Inventory;
 using Unity.AI.Navigation;
 using UnityEngine;
 
@@ -69,6 +70,13 @@ namespace HadalSalvage.Generation
             var spawnedRooms = new List<RoomMetadata>(layout.Rooms.Count);
             var lootPoints = new List<LootSpawnPoint>();
             var enemyPoints = new List<EnemySpawnPoint>();
+            var rootRng = new DeterministicRng(seed);
+            int lootSubSeed = rootRng.DeriveSubSeed(LootSubSeedSalt);
+            int enemySubSeed = rootRng.DeriveSubSeed(EnemySubSeedSalt);
+            var lootRng = new DeterministicRng(lootSubSeed);
+            RoomMetadata startRoom = null;
+            RoomMetadata extractionRoom = null;
+            ExtractionPodInteractable extractionPod = null;
 
             for (int i = 0; i < layout.Rooms.Count; i++)
             {
@@ -77,7 +85,27 @@ namespace HadalSalvage.Generation
                 roomObj.name = $"Room_{i:00}_{node.Blueprint.RoomId}_D{node.GraphDepth}";
                 _spawnedObjects.Add(roomObj);
 
+                foreach (var container in roomObj.GetComponentsInChildren<LootContainerInteractable>(true))
+                {
+                    container.Configure(activeConfig, unchecked((int)lootRng.NextU64()));
+                }
+
                 RoomMetadata meta = roomObj.GetComponent<RoomMetadata>();
+                if (i == layout.StartRoomIndex)
+                {
+                    startRoom = meta;
+                }
+
+                if (i == layout.ExtractionRoomIndex)
+                {
+                    extractionRoom = meta;
+                    extractionPod = roomObj.GetComponentInChildren<ExtractionPodInteractable>(true);
+                    if (extractionPod == null)
+                    {
+                        extractionPod = roomObj.AddComponent<ExtractionPodInteractable>();
+                    }
+                }
+
                 if (meta != null)
                 {
                     meta.InvalidateCaches();
@@ -98,17 +126,6 @@ namespace HadalSalvage.Generation
                 navBaked = true;
             }
 
-            var rootRng = new DeterministicRng(seed);
-            int lootSubSeed = rootRng.DeriveSubSeed(LootSubSeedSalt);
-            int enemySubSeed = rootRng.DeriveSubSeed(EnemySubSeedSalt);
-
-            RoomMetadata startRoom = layout.StartRoomIndex >= 0 && layout.StartRoomIndex < spawnedRooms.Count
-                ? spawnedRooms[layout.StartRoomIndex]
-                : null;
-            RoomMetadata extractionRoom = layout.ExtractionRoomIndex >= 0 && layout.ExtractionRoomIndex < spawnedRooms.Count
-                ? spawnedRooms[layout.ExtractionRoomIndex]
-                : null;
-
             _currentFloor = new GeneratedFloorContext(
                 seed,
                 lootSubSeed,
@@ -120,7 +137,8 @@ namespace HadalSalvage.Generation
                 extractionRoom,
                 lootPoints,
                 enemyPoints,
-                navBaked);
+                navBaked,
+                extractionPod);
 
             OnFloorGenerated?.Invoke(_currentFloor);
             return _currentFloor;

@@ -1,10 +1,11 @@
 using System.Collections.Generic;
+using HadalSalvage.Core;
 using HadalSalvage.Core.Data;
 
 namespace HadalSalvage.Generation
 {
     /// <summary>
-    /// Immutable payload broadcast by <see cref="StationFloorGenerator.OnFloorGenerated"/>
+    /// Floor data broadcast by <see cref="StationFloorGenerator.OnFloorGenerated"/>
     /// after geometry instantiation and runtime NavMesh baking complete.
     /// Loot and Enemy spawners consume the derived sub-seeds and spawn point lists.
     /// </summary>
@@ -18,6 +19,8 @@ namespace HadalSalvage.Generation
         public IReadOnlyList<RoomMetadata> SpawnedRooms { get; }
         public RoomMetadata StartRoom { get; }
         public RoomMetadata ExtractionRoom { get; }
+        public ExtractionPodInteractable ExtractionPod { get; }
+        public bool IsExtractionSuccessful { get; private set; }
         public IReadOnlyList<LootSpawnPoint> LootSpawnPoints { get; }
         public IReadOnlyList<EnemySpawnPoint> EnemySpawnPoints { get; }
         public bool NavMeshBaked { get; }
@@ -33,7 +36,8 @@ namespace HadalSalvage.Generation
             RoomMetadata extractionRoom,
             IReadOnlyList<LootSpawnPoint> lootSpawnPoints,
             IReadOnlyList<EnemySpawnPoint> enemySpawnPoints,
-            bool navMeshBaked)
+            bool navMeshBaked,
+            ExtractionPodInteractable extractionPod = null)
         {
             Seed = seed;
             LootSubSeed = lootSubSeed;
@@ -43,9 +47,21 @@ namespace HadalSalvage.Generation
             SpawnedRooms = spawnedRooms;
             StartRoom = startRoom;
             ExtractionRoom = extractionRoom;
+            ExtractionPod = extractionPod;
             LootSpawnPoints = lootSpawnPoints;
             EnemySpawnPoints = enemySpawnPoints;
             NavMeshBaked = navMeshBaked;
+
+            if (extractionPod != null)
+            {
+                extractionPod.OnExtractionSucceeded += RecordSuccessfulExtraction;
+            }
+        }
+
+        private void RecordSuccessfulExtraction(PlayerContext player)
+        {
+            IsExtractionSuccessful = true;
+            ExtractionPod.OnExtractionSucceeded -= RecordSuccessfulExtraction;
         }
     }
 }
