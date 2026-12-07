@@ -1,0 +1,5 @@
+﻿<Solution>
+  <Project Path="HadalSalvage.Core.csproj" />
+  <Project Path="HadalSalvage.Tests.EditMode.csproj" />
+  <Project Path="HadalSalvage.EditorTools.csproj" />
+</Solution>
