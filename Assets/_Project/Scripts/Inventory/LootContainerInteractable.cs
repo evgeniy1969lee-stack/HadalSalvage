@@ -80,15 +80,18 @@ namespace HadalSalvage.Inventory
                 }
 
                 double remaining = rng.NextFloat() * totalWeight;
+                var selected = candidates[candidates.Count - 1];
                 foreach (var candidate in candidates)
                 {
                     remaining -= candidate.Weight;
                     if (remaining < 0d)
                     {
-                        grid.TryPlace(candidate.Item, candidate.Fit.X, candidate.Fit.Y, candidate.Fit.IsRotated90, out _);
+                        selected = candidate;
                         break;
                     }
                 }
+
+                grid.TryPlace(selected.Item, selected.Fit.X, selected.Fit.Y, selected.Fit.IsRotated90, out _);
             }
         }
     }

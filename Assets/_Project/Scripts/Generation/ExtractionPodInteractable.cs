@@ -10,7 +10,8 @@ namespace HadalSalvage.Generation
         {
             Ready,
             AlarmActive,
-            Succeeded
+            Succeeded,
+            Cancelled
         }
 
         private const float DurationSeconds = 20f;
@@ -29,6 +30,24 @@ namespace HadalSalvage.Generation
 
         /// <summary>Raised once after the session is marked successfully evacuated.</summary>
         public event Action<PlayerContext> OnExtractionSucceeded;
+
+        private void OnEnable() => PlayerVitalsEvents.OnPlayerDied += CancelExtraction;
+
+        private void OnDisable()
+        {
+            PlayerVitalsEvents.OnPlayerDied -= CancelExtraction;
+            CancelExtraction();
+        }
+
+        private void CancelExtraction()
+        {
+            if (Status == ExtractionStatus.AlarmActive)
+            {
+                Status = ExtractionStatus.Cancelled;
+                RemainingSeconds = 0f;
+                _requestingPlayer = null;
+            }
+        }
 
         public bool CanInteract(PlayerContext ctx) =>
             isActiveAndEnabled && ctx != null && Status == ExtractionStatus.Ready;
@@ -61,7 +80,7 @@ namespace HadalSalvage.Generation
             {
                 _nextAlarmElapsed += AlarmIntervalSeconds;
                 NoiseBus.Emit(transform.position, AlarmRadius, NoiseType.Alarm);
-                if (!isActiveAndEnabled)
+                if (Status != ExtractionStatus.AlarmActive)
                 {
                     return;
                 }

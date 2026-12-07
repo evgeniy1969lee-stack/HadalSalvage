@@ -136,6 +136,52 @@ namespace HadalSalvage.Tests.EditMode
         }
 
         [UnityTest]
+        public IEnumerator ExtractionPod_PlayerDeathDuringAlarmPreventsSuccess()
+        {
+            yield return new EnterPlayMode();
+            VerifyExtractionCancelledOnDeath();
+            yield return new ExitPlayMode();
+        }
+
+        private static void VerifyExtractionCancelledOnDeath()
+        {
+            var podObject = new GameObject("Extraction pod");
+            var pod = podObject.AddComponent<ExtractionPodInteractable>();
+            var floor = new GeneratedFloorContext(0, 0, 0, null, null, null, null, null, null, null, false, pod);
+            var player = new PlayerContext();
+            int completed = 0;
+            int alarms = 0;
+            pod.OnExtractionSucceeded += _ => completed++;
+            NoiseBus.OnNoiseEmitted += _ =>
+            {
+                alarms++;
+                PlayerVitalsEvents.RaisePlayerDied();
+            };
+
+            try
+            {
+                pod.Interact(player);
+                Assert.That(pod.Status, Is.EqualTo(ExtractionPodInteractable.ExtractionStatus.AlarmActive));
+                MethodInfo advance = typeof(ExtractionPodInteractable).GetMethod("Advance", BindingFlags.Instance | BindingFlags.NonPublic);
+                advance.Invoke(pod, new object[] { 20d });
+                advance.Invoke(pod, new object[] { 23d });
+
+                Assert.That(pod.Status, Is.EqualTo(ExtractionPodInteractable.ExtractionStatus.Cancelled));
+                Assert.That(pod.RemainingSeconds, Is.Zero);
+                Assert.That(pod.CanInteract(player), Is.False);
+                Assert.That(alarms, Is.EqualTo(1));
+                Assert.That(completed, Is.Zero);
+                Assert.That(floor.IsExtractionSuccessful, Is.False);
+            }
+            finally
+            {
+                Object.Destroy(podObject);
+                NoiseBus.Clear();
+                PlayerVitalsEvents.Clear();
+            }
+        }
+
+        [UnityTest]
         public IEnumerator Scavenger_PatrolsHearsBitesAndRecoversFromHarpoonOnNavMesh()
         {
             yield return new EnterPlayMode();
@@ -188,7 +234,8 @@ namespace HadalSalvage.Tests.EditMode
 
                 float hitTime = Time.time;
                 double timeout = Time.realtimeSinceStartupAsDouble + 12d;
-                enemy.TakeHarpoonHit();
+                IDamageable damageable = enemy;
+                damageable.TakeDamage(DamageType.PhysicalBite, 1f, enemy.transform.position);
                 NoiseBus.Emit(enemy.transform.position, 10f, NoiseType.Footstep);
                 Assert.That(enemy.State, Is.EqualTo(BlindScavengerAI.BehaviorState.Stunned));
                 Assert.That(agent.isStopped, Is.True);

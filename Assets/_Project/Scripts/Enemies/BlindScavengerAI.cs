@@ -9,7 +9,7 @@ using UnityEngine.AI;
 namespace HadalSalvage.Enemies
 {
     [RequireComponent(typeof(NavMeshAgent))]
-    public sealed class BlindScavengerAI : MonoBehaviour
+    public sealed class BlindScavengerAI : MonoBehaviour, IDamageable
     {
         public enum BehaviorState
         {
@@ -74,7 +74,8 @@ namespace HadalSalvage.Enemies
             _needsInvestigationPath = State == BehaviorState.Investigate;
         }
 
-        /// <summary>Called by the harpoon projectile on a confirmed impact.</summary>
+        public void TakeDamage(DamageType type, float amount, Vector3 hitPoint) => TakeHarpoonHit();
+
         public void TakeHarpoonHit()
         {
             if (!isActiveAndEnabled)
