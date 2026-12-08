@@ -18,6 +18,9 @@ namespace HadalSalvage.Generation
         [Tooltip("Optional physical blocker. Keep the interaction collider separate.")]
         [SerializeField] private Collider blockingCollider;
         [SerializeField] private NavMeshObstacle navMeshBlocker;
+        [SerializeField, Min(0f)] private float toggleNoiseRadius = 12f;
+        [Tooltip("Keep closed un-welded doors navigable so enemies like Stalker can path to and open them.")]
+        [SerializeField] private bool onlyCarveNavMeshWhenWelded = true;
 
         public DoorState State => state;
         public bool IsOpen => state == DoorState.Open;
@@ -49,6 +52,10 @@ namespace HadalSalvage.Generation
             if (isActiveAndEnabled && !IsWelded)
             {
                 SetState(IsOpen ? DoorState.Closed : DoorState.Open);
+                if (!byEnemy && toggleNoiseRadius > 0f)
+                {
+                    NoiseBus.Emit(transform.position, toggleNoiseRadius, NoiseType.DoorOpen);
+                }
             }
         }
 
@@ -82,7 +89,7 @@ namespace HadalSalvage.Generation
 
             if (navMeshBlocker != null)
             {
-                navMeshBlocker.enabled = !IsOpen;
+                navMeshBlocker.enabled = onlyCarveNavMeshWhenWelded ? IsWelded : !IsOpen;
             }
         }
     }

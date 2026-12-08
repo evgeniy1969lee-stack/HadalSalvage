@@ -1,8 +1,11 @@
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using HadalSalvage.Core;
+using HadalSalvage.Core.Data;
 using HadalSalvage.Enemies;
 using HadalSalvage.Generation;
+using HadalSalvage.Inventory;
 using NUnit.Framework;
 using Unity.AI.Navigation;
 using UnityEditor;
@@ -51,20 +54,73 @@ namespace HadalSalvage.Tests.EditMode
         }
 
         [Test]
+        public void Sonar_DetectsUnopenedHighValueLootContainerAndClearsWhenLooted()
+        {
+            var root = new GameObject("Unopened crate sonar test");
+            var sector = ScriptableObject.CreateInstance<BiomeGenerationConfig>();
+            var valuable = ScriptableObject.CreateInstance<LootItemData>();
+            var itemSo = new SerializedObject(valuable);
+            itemSo.FindProperty("isHighValueSonarTarget").boolValue = true;
+            itemSo.ApplyModifiedPropertiesWithoutUndo();
+
+            var sectorSo = new SerializedObject(sector);
+            SerializedProperty table = sectorSo.FindProperty("lootTable");
+            table.arraySize = 1;
+            table.GetArrayElementAtIndex(0).FindPropertyRelative("item").objectReferenceValue = valuable;
+            table.GetArrayElementAtIndex(0).FindPropertyRelative("weight").floatValue = 1f;
+            sectorSo.ApplyModifiedPropertiesWithoutUndo();
+
+            ISonarProvider sonar = root.AddComponent<SonarProvider>();
+            LootContainerInteractable crate = CreateTarget("Crate", root.transform, Vector3.forward * 10f).gameObject.AddComponent<LootContainerInteractable>();
+            var crateSo = new SerializedObject(crate);
+            crateSo.FindProperty("itemCount").intValue = 1;
+            crateSo.ApplyModifiedPropertiesWithoutUndo();
+            crate.Configure(sector, 777);
+            SonarProvider.RegisterTarget(crate, SonarBlipType.HighValueLoot);
+
+            try
+            {
+                // Unopened crate must be detected immediately by sonar
+                List<SonarBlip> beforeOpen = sonar.GetBlipsInRadius(Vector3.zero, 25f);
+                Assert.That(beforeOpen.Count, Is.EqualTo(1));
+                Assert.That(beforeOpen[0].Type, Is.EqualTo(SonarBlipType.HighValueLoot));
+
+                // Opening crate yields the exact same populated inventory and taking the item removes the sonar blip
+                crate.Interact(new PlayerContext());
+                Assert.That(crate.Inventory.ItemCount, Is.EqualTo(1));
+                Assert.That(crate.Inventory.TryRemove(crate.Inventory.Items[0].InstanceId, out _), Is.True);
+                Assert.That(sonar.GetBlipsInRadius(Vector3.zero, 25f), Is.Empty);
+            }
+            finally
+            {
+                SonarProvider.UnregisterTarget(crate);
+                Object.DestroyImmediate(root);
+                Object.DestroyImmediate(sector);
+                Object.DestroyImmediate(valuable);
+            }
+        }
+
+        [Test]
         public void WeldedDoor_RequiresFullCutBeforePlayerOrEnemyCanToggle()
         {
+            NoiseBus.Clear();
             var root = new GameObject("Welded door");
             var door = root.AddComponent<StationDoor>();
             var blocker = root.AddComponent<BoxCollider>();
+            var navObstacle = root.AddComponent<NavMeshObstacle>();
             var fields = new SerializedObject(door);
             fields.FindProperty("state").enumValueIndex = (int)StationDoor.DoorState.Welded;
             fields.FindProperty("blockingCollider").objectReferenceValue = blocker;
+            fields.FindProperty("navMeshBlocker").objectReferenceValue = navObstacle;
             fields.ApplyModifiedPropertiesWithoutUndo();
             IDoor bulkhead = door;
             IInteractable interactable = door;
             var player = new PlayerContext(hasCutter: true);
+            var doorNoises = new List<NoiseEvent>();
+            NoiseBus.OnNoiseEmitted += e => doorNoises.Add(e);
             try
             {
+                Assert.That(navObstacle.enabled, Is.True);
                 interactable.Interact(player);
                 bulkhead.Toggle(byEnemy: true);
                 bulkhead.CutProgress(-0.5f);
@@ -73,21 +129,32 @@ namespace HadalSalvage.Tests.EditMode
                 Assert.That(bulkhead.IsOpen, Is.False);
                 Assert.That(door.WeldCutProgress, Is.EqualTo(0.75f));
                 Assert.That(blocker.enabled, Is.True);
+                Assert.That(navObstacle.enabled, Is.True);
 
                 bulkhead.CutProgress(0.5f);
                 Assert.That(door.WeldCutProgress, Is.EqualTo(1f));
                 Assert.That(bulkhead.IsWelded, Is.False);
                 Assert.That(bulkhead.IsOpen, Is.True);
                 Assert.That(blocker.enabled, Is.False);
+                Assert.That(navObstacle.enabled, Is.False);
+                Assert.That(doorNoises, Is.Empty);
 
+                // Player toggle emits DoorOpen noise; closed un-welded door keeps NavMesh navigable for Stalker
                 interactable.Interact(player);
                 Assert.That(door.State, Is.EqualTo(StationDoor.DoorState.Closed));
                 Assert.That(blocker.enabled, Is.True);
+                Assert.That(navObstacle.enabled, Is.False);
+                Assert.That(doorNoises.Count, Is.EqualTo(1));
+                Assert.That(doorNoises[0].Type, Is.EqualTo(NoiseType.DoorOpen));
+
+                // Enemy toggle opens without emitting DoorOpen noise feedback
                 bulkhead.Toggle(byEnemy: true);
                 Assert.That(bulkhead.IsOpen, Is.True);
+                Assert.That(doorNoises.Count, Is.EqualTo(1));
             }
             finally
             {
+                NoiseBus.Clear();
                 Object.DestroyImmediate(root);
             }
         }
@@ -113,7 +180,13 @@ namespace HadalSalvage.Tests.EditMode
                 Physics.SyncTransforms();
                 surface.BuildNavMesh();
                 Assert.That(NavMesh.SamplePosition(Vector3.zero, out NavMeshHit spawn, 1f, NavMesh.AllAreas), Is.True);
-                var enemy = CreateTarget("Lurker", root.transform, spawn.position).gameObject.AddComponent<LightLurkerAI>();
+                GameObject enemyGo = CreateTarget("Lurker", root.transform, spawn.position).gameObject;
+                // Add a real CapsuleCollider on the lurker (needed for harpoon hits) to verify LOS ignores self-collider
+                CapsuleCollider selfCol = enemyGo.AddComponent<CapsuleCollider>();
+                selfCol.center = Vector3.up;
+                selfCol.height = 2f;
+                selfCol.radius = 0.45f;
+                var enemy = enemyGo.AddComponent<LightLurkerAI>();
                 var player = CreateTarget("Player", root.transform, Vector3.forward * 5f);
                 var target = new LightAndDamageReceiver();
                 enemy.Configure(null, new PlayerContext(player.gameObject, damageable: target, lightState: target));
@@ -146,10 +219,15 @@ namespace HadalSalvage.Tests.EditMode
                 yield return WaitForPerception();
                 Assert.That(target.Hits, Is.EqualTo(1));
 
-                target.IsLightOn = false;
+                // Ducks behind wall with flashlight STILL ON -> brief chase memory holds
                 player.position = Vector3.forward * 5f;
                 wall.gameObject.SetActive(true);
                 Physics.SyncTransforms();
+                yield return WaitForPerception();
+                Assert.That(enemy.State, Is.EqualTo(LightLurkerAI.BehaviorState.Chase));
+
+                // Turning flashlight OFF behind cover immediately drops Chase
+                target.IsLightOn = false;
                 yield return WaitForPerception();
                 Assert.That(enemy.State, Is.Not.EqualTo(LightLurkerAI.BehaviorState.Chase));
                 Assert.That(target.Hits, Is.EqualTo(1));
@@ -159,6 +237,7 @@ namespace HadalSalvage.Tests.EditMode
             finally
             {
                 Object.Destroy(root);
+                NavMesh.RemoveAllNavMeshData();
             }
         }
 

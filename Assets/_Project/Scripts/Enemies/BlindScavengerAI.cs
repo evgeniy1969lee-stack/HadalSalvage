@@ -83,11 +83,7 @@ namespace HadalSalvage.Enemies
 
         public void TakeHarpoonHit()
         {
-            if (!isActiveAndEnabled)
-            {
-                return;
-            }
-
+            if (!isActiveAndEnabled) return;
             State = BehaviorState.Stunned;
             _stunnedUntil = Time.time + (config != null ? config.HarpoonStunSeconds : 3.5f);
             _needsInvestigationPath = false;
@@ -104,11 +100,7 @@ namespace HadalSalvage.Enemies
         {
             float range = noise.Radius * (config != null ? config.HearingMultiplier : 1f);
             if (State == BehaviorState.Stunned || range <= 0f ||
-                (noise.Position - transform.position).sqrMagnitude > range * range)
-            {
-                return;
-            }
-
+                (noise.Position - transform.position).sqrMagnitude > range * range) return;
             State = BehaviorState.Investigate;
             _heardPosition = noise.Position;
             _needsInvestigationPath = true;
@@ -119,19 +111,11 @@ namespace HadalSalvage.Enemies
             float now = Time.time;
             if (State == BehaviorState.Stunned)
             {
-                if (now < _stunnedUntil)
-                {
-                    return;
-                }
-
+                if (now < _stunnedUntil) return;
                 State = BehaviorState.Patrol;
             }
 
-            if (!CanNavigate)
-            {
-                return;
-            }
-
+            if (!CanNavigate) return;
             _agent.isStopped = false;
             if (State == BehaviorState.Investigate)
             {
@@ -145,24 +129,15 @@ namespace HadalSalvage.Enemies
                 if (_needsInvestigationPath)
                 {
                     _needsInvestigationPath = false;
-                    if (TryMoveTo(_heardPosition, config != null ? config.InvestigateSpeed : 3.4f, now))
-                    {
-                        return;
-                    }
+                    if (TryMoveTo(_heardPosition, config != null ? config.InvestigateSpeed : 3.4f, now)) return;
                 }
-                else if (!RouteFinished(now))
-                {
-                    return;
-                }
+                else if (!RouteFinished(now)) return;
 
                 _agent.ResetPath();
                 State = BehaviorState.Patrol;
             }
 
-            if (now >= _nextPatrolAt && RouteFinished(now))
-            {
-                PickPatrolPoint(now);
-            }
+            if (now >= _nextPatrolAt && RouteFinished(now)) PickPatrolPoint(now);
         }
 
         private bool TryAttackPlayer(float now)

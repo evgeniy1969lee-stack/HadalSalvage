@@ -10,9 +10,14 @@ namespace HadalSalvage.Enemies
         public const float MaximumRange = 25f;
 
         private static readonly Dictionary<Component, SonarBlipType> Targets = new();
+        private static readonly List<Component> StaleTargets = new();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetTargets() => Targets.Clear();
+        private static void ResetTargets()
+        {
+            Targets.Clear();
+            StaleTargets.Clear();
+        }
 
         /// <summary>Registers a live contact. Spawners can use a Transform for loose salvage.</summary>
         public static void RegisterTarget(Component target, SonarBlipType type)
@@ -35,11 +40,18 @@ namespace HadalSalvage.Enemies
 
             float range = Mathf.Min(radius, MaximumRange);
             float rangeSquared = range * range;
+            StaleTargets.Clear();
+
             foreach (var entry in Targets)
             {
                 Component target = entry.Key;
-                if (target == null || !target.gameObject.activeInHierarchy ||
-                    (target is Behaviour behavior && !behavior.enabled))
+                if (target == null)
+                {
+                    StaleTargets.Add(target);
+                    continue;
+                }
+
+                if (!target.gameObject.activeInHierarchy || (target is Behaviour behavior && !behavior.enabled))
                 {
                     continue;
                 }
@@ -51,26 +63,18 @@ namespace HadalSalvage.Enemies
                 }
             }
 
+            for (int i = 0; i < StaleTargets.Count; i++)
+            {
+                Targets.Remove(StaleTargets[i]);
+            }
+
+            StaleTargets.Clear();
             return blips;
         }
 
         private static bool IsDetectable(Component target)
         {
-            if (target is not LootContainerInteractable container)
-            {
-                return true;
-            }
-
-            IReadOnlyList<GridItemInstance> items = container.Inventory?.Items;
-            for (int i = 0; items != null && i < items.Count; i++)
-            {
-                if (items[i].Data != null && items[i].Data.IsHighValueSonarTarget)
-                {
-                    return true;
-                }
-            }
-
-            return false;
+            return target is not LootContainerInteractable container || container.HasHighValueLoot();
         }
     }
 }

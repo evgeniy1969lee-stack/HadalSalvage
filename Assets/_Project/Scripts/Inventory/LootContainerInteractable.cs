@@ -40,14 +40,9 @@ namespace HadalSalvage.Inventory
         public bool CanInteract(PlayerContext ctx) =>
             isActiveAndEnabled && ctx != null && (Inventory != null || sector != null);
 
-        public void Interact(PlayerContext ctx)
+        public GridInventoryModel EnsurePopulated()
         {
-            if (!CanInteract(ctx))
-            {
-                return;
-            }
-
-            if (Inventory == null)
+            if (Inventory == null && sector != null)
             {
                 var grid = new GridInventoryModel(Mathf.Max(1, width), Mathf.Max(1, height), InventoryContainerKind.LootCrate);
                 int seed = _seed ?? UnityEngine.Random.Range(0, int.MaxValue);
@@ -55,6 +50,32 @@ namespace HadalSalvage.Inventory
                 Inventory = grid;
             }
 
+            return Inventory;
+        }
+
+        public bool HasHighValueLoot()
+        {
+            GridInventoryModel grid = EnsurePopulated();
+            IReadOnlyList<GridItemInstance> items = grid?.Items;
+            for (int i = 0; items != null && i < items.Count; i++)
+            {
+                if (items[i].Data != null && items[i].Data.IsHighValueSonarTarget)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        public void Interact(PlayerContext ctx)
+        {
+            if (!CanInteract(ctx))
+            {
+                return;
+            }
+
+            EnsurePopulated();
             OnLootPanelRequested?.Invoke(ctx, Inventory);
         }
     }

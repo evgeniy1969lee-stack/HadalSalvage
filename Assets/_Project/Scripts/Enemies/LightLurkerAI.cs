@@ -21,12 +21,16 @@ namespace HadalSalvage.Enemies
         [SerializeField] private Transform player;
         [SerializeField] private Transform eyes;
         [SerializeField] private LayerMask sightMask = ~0;
+        [SerializeField, Min(0f)] private float litChaseMemorySeconds = 1.5f;
 
+        private readonly RaycastHit[] _sightHits = new RaycastHit[8];
         private NavMeshAgent _agent;
         private PlayerContext _target;
         private Vector3 _ambushPosition;
         private Quaternion _ambushRotation;
         private Vector3 _lastDestination;
+        private Vector3 _lastKnownLitPosition;
+        private float _litChaseMemoryUntil;
         private float _nextThinkAt;
         private float _nextAttackAt;
 
@@ -78,10 +82,18 @@ namespace HadalSalvage.Enemies
             Transform target = _target?.PlayerTransform;
             if (target != null && CanSeeTarget(target))
             {
+                _lastKnownLitPosition = target.position;
+                _litChaseMemoryUntil = now + litChaseMemorySeconds;
                 Chase(target.position, now);
             }
             else if (State == BehaviorState.Chase)
             {
+                if (IsTargetLightOn() && now < _litChaseMemoryUntil)
+                {
+                    Chase(_lastKnownLitPosition, now);
+                    return;
+                }
+
                 State = BehaviorState.ReturnToAmbush;
                 _agent.ResetPath();
                 _agent.speed = config != null ? config.PatrolSpeed : 2.2f;
@@ -98,16 +110,18 @@ namespace HadalSalvage.Enemies
             }
         }
 
+        private bool IsTargetLightOn()
+        {
+            IPlayerLightState light = _target?.LightState;
+            return light != null && !(light is Object source && source == null) && light.IsLightOn;
+        }
+
         private bool CanSeeTarget(Transform target)
         {
             bool acquiring = State != BehaviorState.Chase;
-            if (acquiring)
+            if (acquiring && !IsTargetLightOn())
             {
-                IPlayerLightState light = _target.LightState;
-                if (light == null || (light is Object source && source == null) || !light.IsLightOn)
-                {
-                    return false;
-                }
+                return false;
             }
 
             Vector3 eyePosition = eyes != null ? eyes.position : transform.position + Vector3.up * 1.2f;
@@ -138,8 +152,31 @@ namespace HadalSalvage.Enemies
             }
 
             Transform playerRoot = _target.PlayerObject != null ? _target.PlayerObject.transform : target;
-            return !Physics.Raycast(eyePosition, direction, out RaycastHit hit, distance, sightMask, QueryTriggerInteraction.Ignore) ||
-                   hit.collider.transform.IsChildOf(playerRoot);
+            return HasUnobstructedLineOfSight(eyePosition, direction, distance, playerRoot);
+        }
+
+        private bool HasUnobstructedLineOfSight(Vector3 origin, Vector3 direction, float distance, Transform playerRoot)
+        {
+            int count = Physics.RaycastNonAlloc(origin, direction, _sightHits, distance, sightMask, QueryTriggerInteraction.Ignore);
+            float nearestDistance = float.PositiveInfinity;
+            Transform nearestHit = null;
+
+            for (int i = 0; i < count; i++)
+            {
+                Collider hitCollider = _sightHits[i].collider;
+                if (hitCollider == null || hitCollider.transform.IsChildOf(transform))
+                {
+                    continue;
+                }
+
+                if (_sightHits[i].distance < nearestDistance)
+                {
+                    nearestDistance = _sightHits[i].distance;
+                    nearestHit = hitCollider.transform;
+                }
+            }
+
+            return nearestHit == null || nearestHit.IsChildOf(playerRoot);
         }
 
         private void Chase(Vector3 destination, float now)
