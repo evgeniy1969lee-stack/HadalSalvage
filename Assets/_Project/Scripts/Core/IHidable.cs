@@ -1,16 +1,18 @@
+// [DEV2-TEMP] Временная заглушка контракта из плейбука. Dev 1: заменить своей версией (можно удалить этот файл).
 using UnityEngine;
 
-namespace HadalSalvage.Core
+namespace Hadal.Core
 {
-    /// <summary>
-    /// Contract for lockers and hiding spots used by the player and inspected by the Stalker Mimic.
-    /// </summary>
+    /// <summary>Укрытие (шкафчик): игрок прячется внутри, враги его не видят.</summary>
     public interface IHidable
     {
+        string PromptText { get; }
         bool IsOccupied { get; }
-        bool IsDoorClosed { get; }
+
+        /// <summary>Точка, в которую заезжает камера, пока игрок внутри.</summary>
         Transform HideCameraPoint { get; }
-        void Enter(PlayerContext ctx);
-        void Exit(PlayerContext ctx);
+
+        void Enter(GameObject hider);
+        void Exit(GameObject hider);
     }
 }

@@ -80,3 +80,8 @@ Thumbs.db
 Desktop.ini
 .env
 .env.local
+
+# Dev 2
+/BlenderSource/previews/
+*.slnx
+*.blend1

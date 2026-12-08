@@ -1,12 +1,14 @@
-namespace HadalSalvage.Core
+// [DEV2-TEMP] Временная заглушка контракта из плейбука. Dev 1: заменить своей версией (можно удалить этот файл).
+using UnityEngine;
+
+namespace Hadal.Core
 {
-    /// <summary>
-    /// Contract for any world object the player can interact with (loot containers, doors, pods, lore notes).
-    /// </summary>
+    /// <summary>Объект, с которым игрок взаимодействует по E (лут, двери, терминалы, шкафчики).</summary>
     public interface IInteractable
     {
+        /// <summary>Текст подсказки, который показывается при наведении.</summary>
         string PromptText { get; }
-        bool CanInteract(PlayerContext ctx);
-        void Interact(PlayerContext ctx);
+
+        void Interact(GameObject interactor);
     }
 }

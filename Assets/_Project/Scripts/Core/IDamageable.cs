@@ -1,23 +1,14 @@
+// [DEV2-TEMP] Временная заглушка контракта. Dev 1: заменить своей версией (сохранив имя TakeDamage) или удалить этот файл.
 using UnityEngine;
 
-namespace HadalSalvage.Core
+namespace Hadal.Core
 {
-    /// <summary>
-    /// Categories of trauma and hazard damage in HADAL SALVAGE.
-    /// </summary>
-    public enum DamageType
-    {
-        PhysicalBite = 0,
-        SuitPuncture = 1,
-        VisorCrack = 2,
-        ElectricShock = 3
-    }
-
-    /// <summary>
-    /// Contract for any entity capable of receiving typed damage.
-    /// </summary>
+    /// <summary>Всё, что можно ранить: враги, разбиваемые объекты. Гарпун Dev 2 станит врага через этот вызов.</summary>
     public interface IDamageable
     {
-        void TakeDamage(DamageType type, float amount, Vector3 hitPoint);
+        /// <param name="amount">Урон (у гарпуна — станящий удар).</param>
+        /// <param name="hitPoint">Точка попадания в мире.</param>
+        /// <param name="hitDirection">Направление полёта снаряда (для отбрасывания).</param>
+        void TakeDamage(float amount, Vector3 hitPoint, Vector3 hitDirection);
     }
 }
