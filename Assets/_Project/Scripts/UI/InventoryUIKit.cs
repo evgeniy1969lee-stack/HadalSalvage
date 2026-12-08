@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -29,16 +30,37 @@ namespace Hadal.UI
             return img;
         }
 
-        public static Text Label(Transform parent, string name, int size, TextAnchor anchor, Color color, Vector2 pos, Vector2 sizeDelta)
+        /// <summary>
+        /// Текст TextMeshPro (SDF): остаётся чётким при любом масштабе CanvasScaler, в отличие от старого UI.Text,
+        /// который на дробном масштабе мылится. Шрифт — TMP по умолчанию (LiberationSans SDF с динамическим фолбэком: кириллица есть).
+        /// </summary>
+        public static TMP_Text Label(Transform parent, string name, int size, TextAnchor anchor, Color color, Vector2 pos, Vector2 sizeDelta)
         {
             var rt = Node(parent, name);
             rt.anchoredPosition = pos;
             rt.sizeDelta = sizeDelta;
-            var t = rt.gameObject.AddComponent<Text>();
-            t.font = Font; t.fontSize = size; t.alignment = anchor; t.color = color;
-            t.horizontalOverflow = HorizontalWrapMode.Wrap; t.verticalOverflow = VerticalWrapMode.Overflow;
+            var t = rt.gameObject.AddComponent<TextMeshProUGUI>();
+            t.fontSize = size; t.alignment = Align(anchor); t.color = color;
+            t.textWrappingMode = TextWrappingModes.Normal;
+            t.overflowMode = TextOverflowModes.Overflow;
             t.raycastTarget = false;
             return t;
+        }
+
+        public static TextAlignmentOptions Align(TextAnchor a)
+        {
+            switch (a)
+            {
+                case TextAnchor.UpperLeft: return TextAlignmentOptions.TopLeft;
+                case TextAnchor.UpperCenter: return TextAlignmentOptions.Top;
+                case TextAnchor.UpperRight: return TextAlignmentOptions.TopRight;
+                case TextAnchor.MiddleCenter: return TextAlignmentOptions.Center;
+                case TextAnchor.MiddleRight: return TextAlignmentOptions.Right;
+                case TextAnchor.LowerLeft: return TextAlignmentOptions.BottomLeft;
+                case TextAnchor.LowerCenter: return TextAlignmentOptions.Bottom;
+                case TextAnchor.LowerRight: return TextAlignmentOptions.BottomRight;
+                default: return TextAlignmentOptions.Left;
+            }
         }
 
         public static void Stretch(RectTransform rt, float inset)

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Hadal.Player;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -19,7 +20,7 @@ namespace Hadal.UI
         {
             public InputRebindRegistry.Entry Entry;
             public GameObject Root;
-            public Text Label, Value;
+            public TMP_Text Label, Value;
             public Button Button;
         }
 
@@ -90,7 +91,7 @@ namespace Hadal.UI
             row.Root = h.gameObject;
             row.Label = MenuUIKit.Text(h.transform, string.Empty, 20, MenuUIKit.PhosphorDim);
             row.Button = MenuUIKit.Button(h.transform, string.Empty, 230f, 40f, () => StartRebind(row), 20);
-            row.Value = row.Button.GetComponentInChildren<Text>();
+            row.Value = row.Button.GetComponentInChildren<TMP_Text>();
             return row;
         }
 

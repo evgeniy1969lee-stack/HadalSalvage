@@ -1,4 +1,5 @@
 using Hadal.Visuals;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -17,7 +18,7 @@ namespace Hadal.UI
         GameObject window;
         CanvasGroup group;
         Slider sensitivity, fov, master, sfx, ambience, fog, shadows;
-        Text sensitivityValue, fovValue, masterValue, sfxValue, ambienceValue, fogValue, shadowsValue, status;
+        TMP_Text sensitivityValue, fovValue, masterValue, sfxValue, ambienceValue, fogValue, shadowsValue, status;
         Toggle invertY;
         KeyRebindPanel keys;
         bool refreshing;
@@ -181,7 +182,7 @@ namespace Hadal.UI
 
         static void Header(Transform parent, string text) => MenuUIKit.Text(parent, text, 24, MenuUIKit.Amber);
 
-        Slider SliderRow(Transform parent, string label, float min, float max, bool whole, out Text value)
+        Slider SliderRow(Transform parent, string label, float min, float max, bool whole, out TMP_Text value)
         {
             var row = MenuUIKit.Row(parent, label, 40f);
             MenuUIKit.Text(row.transform, label, 22, MenuUIKit.PhosphorDim, TextAnchor.MiddleLeft, 260f);

@@ -67,9 +67,13 @@ function folderPath(path) {
     return parent;
 }
 
+// Звуки перегенерируются скриптами .ps1 — старую копию в проекте Studio удаляем и импортируем заново (один раз за прогон).
+var reimported = {};
 function audioFile(file) {
     var existing = studio.project.lookup("asset:/" + file);
-    if (existing) return existing;
+    if (existing && reimported[file]) return existing;
+    if (existing) studio.project.deleteObject(existing);
+    reimported[file] = true;
     var a = studio.project.importAudioFile(AUDIO_DIR + file);
     if (!a) throw "не импортировался " + file;
     return a;
@@ -163,9 +167,9 @@ var EVENTS = [
     { path: "Player/SuitLeak", files: "suit_leak_loop.wav", loop: true, bus: "SFX",
       local: { name: "Leak", auto: [["volume", [[0, -60], [0.1, -18], [1, 2]]], ["pitch", [[0, -2], [1, 2]]]] } },
     { path: "Player/Footstep", files: ["footstep_1.wav", "footstep_2.wav", "footstep_3.wav", "footstep_4.wav"], bus: "SFX", pitchRand: 2,
-      local: { name: "Intensity", auto: [["volume", [[0, -9], [1, 0]]]] } },
+      local: { name: "Intensity", auto: [["volume", [[0, -5], [1, 2]]]] } },
     { path: "Player/SwimMove", files: "swim_move_loop.wav", loop: true, bus: "SFX",
-      local: { name: "Speed", auto: [["volume", [[0, -60], [0.15, -24], [1, -4]]], ["pitch", [[0, -2], [1, 2]]]] } },
+      local: { name: "Speed", auto: [["volume", [[0, -60], [0.15, -32], [1, -12]]], ["pitch", [[0, -2], [1, 2]]]] } },
     { path: "Player/SwimDash", files: "swim_dash.wav", bus: "SFX", volume: -2, pitchRand: 2 },
     { path: "Player/BootsOn", files: "boots_on.wav", bus: "SFX", volume: -2 },
     { path: "Player/BootsOff", files: "boots_off.wav", bus: "SFX", volume: -4 },
@@ -183,20 +187,20 @@ var EVENTS = [
     { path: "Tools/Flare/Throw", files: "flare_throw.wav", bus: "SFX", volume: -2 },
     { path: "Tools/Flare/Burn", files: "flare_burn_loop.wav", loop: true, bus: "SFX", spatial: true, min: 1, max: 20, volume: -4 },
     // взаимодействие и UI
-    { path: "Interact/LockerEnter", files: "locker_enter.wav", bus: "SFX" },
+    { path: "Interact/LockerEnter", files: "locker_enter.wav", bus: "SFX", volume: 1 },
     { path: "Interact/LockerExit", files: "locker_exit.wav", bus: "SFX", volume: -2 },
     { path: "UI/InventoryOpen", files: "inventory_open.wav", bus: "UI", volume: -4 },
     { path: "UI/InventoryClose", files: "inventory_close.wav", bus: "UI", volume: -4 },
     // эмбиент
-    { path: "Ambience/AbyssBed", files: "abyss_bed_loop.wav", loop: true, bus: "Ambience", volume: -4 },
-    { path: "Ambience/StationHum", files: "station_hum_loop.wav", loop: true, bus: "Ambience", volume: -12 },
+    { path: "Ambience/AbyssBed", files: "abyss_bed_loop.wav", loop: true, bus: "Ambience", volume: -1 },
+    { path: "Ambience/StationHum", files: "station_hum_loop.wav", loop: true, bus: "Ambience", volume: -18 },
     { path: "Ambience/HullCreak", files: "hull_creak.wav", bus: "Ambience", spatial: true, min: 2, max: 45, pitchRand: 3 },
     { path: "Ambience/Bubbles", files: "bubbles.wav", bus: "Ambience", spatial: true, min: 1, max: 30, pitchRand: 3 },
     { path: "Ambience/DistantRumble", files: "distant_rumble.wav", bus: "Ambience", spatial: true, min: 10, max: 120 },
     { path: "Ambience/MetalKnock", files: "metal_knock.wav", bus: "Ambience", spatial: true, min: 3, max: 60, pitchRand: 3 },
     { path: "Ambience/Drips", files: "drips.wav", bus: "Ambience", spatial: true, min: 1, max: 20, pitchRand: 2 },
     { path: "Ambience/LeviathanCall", files: "leviathan_call.wav", bus: "Ambience", spatial: true, min: 30, max: 200 },
-    { path: "Ambience/LampBuzz", files: "lamp_buzz_loop.wav", loop: true, bus: "Ambience", spatial: true, min: 0.5, max: 7, volume: -6 },
+    { path: "Ambience/LampBuzz", files: "lamp_buzz_loop.wav", loop: true, bus: "Ambience", spatial: true, min: 0.5, max: 5, volume: -16 },
     // враги
     { path: "Enemies/Stalker/Radio", files: "stalker_radio_loop.wav", loop: true, bus: "SFX", spatial: true, min: 2, max: 40,
       local: { name: "Occlusion", auto: [["volume", [[0, 3], [0.15, 0], [1, -14]]], ["lowpass", [[0, 22000], [0.3, 6000], [1, 700]]]] } }
@@ -204,9 +208,14 @@ var EVENTS = [
 
 EVENTS.forEach(function (d) { step(d.path, function () { makeEvent(d); }); });
 
-// ---------- HoldBreath поджимает эмбиент (Low-Pass на шине Ambience) ----------
+// ---------- «Мы под водой, внутри корпуса»: окружение всегда глухое, задержка дыхания глушит ещё сильнее ----------
 step("Ambience bus Low-Pass", function () {
-    automate(buses.Ambience.effectChain.addEffect("LowpassEffect"), "cutoff", P("HoldBreath"), [[0, 22000], [0.3, 4000], [1, 700]]);
+    automate(buses.Ambience.effectChain.addEffect("LowpassEffect"), "cutoff", P("HoldBreath"), [[0, 1600], [0.3, 1000], [1, 450]]);
+});
+// Свои звуки (шаги, инструменты) слышны через шлем и воду: срезаем верх, чтобы не было «звонкого пляжа».
+step("SFX bus Low-Pass", function () {
+    var fx = buses.SFX.effectChain.addEffect("LowpassEffect");
+    fx.cutoff = 4200;
 });
 
 // ---------- итог ----------

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Hadal.Audio;
 using Hadal.Core;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -24,8 +25,8 @@ namespace Hadal.UI
         ISubmarineEconomy economy;
         GameObject window;
         CanvasGroup group, screenGroup;
-        Text credits, status, hint;
-        readonly List<Text> tabLabels = new List<Text>();
+        TMP_Text credits, status, hint;
+        readonly List<TMP_Text> tabLabels = new List<TMP_Text>();
         readonly List<Button> tabButtons = new List<Button>();
         TerminalEntryList list;
         Button dive;
@@ -231,11 +232,11 @@ namespace Hadal.UI
                 int index = i;
                 Button b = MenuUIKit.Button(tabs.transform, TabNames[i], 375f, 52f, () => SelectTab(index), 22);
                 tabButtons.Add(b);
-                tabLabels.Add(b.GetComponentInChildren<Text>());
+                tabLabels.Add(b.GetComponentInChildren<TMP_Text>());
             }
 
             list = new TerminalEntryList(root.transform, 590f);
-            dive = MenuUIKit.Button(root.transform, "▼  НАЧАТЬ СПУСК  ▼", -1f, 60f, Dive, 30);
+            dive = MenuUIKit.Button(root.transform, "НАЧАТЬ СПУСК", -1f, 60f, Dive, 30);
             hint = MenuUIKit.Text(root.transform, string.Empty, 20, MenuUIKit.PhosphorDim);
             status = MenuUIKit.Text(root.transform, string.Empty, 22, MenuUIKit.Phosphor);
 

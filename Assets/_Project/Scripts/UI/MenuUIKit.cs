@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
@@ -99,21 +100,12 @@ namespace Hadal.UI
             return le;
         }
 
-        public static Text Text(Transform parent, string text, int size, Color color, TextAnchor anchor = TextAnchor.MiddleLeft, float width = -1f)
+        public static TMP_Text Text(Transform parent, string text, int size, Color color, TextAnchor anchor = TextAnchor.MiddleLeft, float width = -1f)
         {
             var t = InventoryUIKit.Label(parent, "Text", size, anchor, color, Vector2.zero, Vector2.zero);
             t.text = text;
-            Glow(t);
             Size(t.gameObject, width, size + 10f, width < 0f ? 1f : -1f);
             return t;
-        }
-
-        /// <summary>Свечение люминофора: мягкий контур того же цвета.</summary>
-        public static void Glow(Text t)
-        {
-            var o = t.gameObject.AddComponent<Outline>();
-            o.effectColor = new Color(t.color.r, t.color.g, t.color.b, 0.18f);
-            o.effectDistance = new Vector2(1.5f, -1.5f);
         }
 
         public static Button Button(Transform parent, string label, float width, float height, Action onClick, int fontSize = 24)

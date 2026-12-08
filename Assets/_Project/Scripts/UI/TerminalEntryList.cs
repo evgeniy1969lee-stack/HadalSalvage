@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using Hadal.Core;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -20,13 +21,13 @@ namespace Hadal.UI
         sealed class EntryRow
         {
             public Button Button;
-            public Text Title, Price, Details, Note;
+            public TMP_Text Title, Price, Details, Note;
             public Action OnClick;
         }
 
         readonly RectTransform content, viewport;
         readonly List<EntryRow> entries = new List<EntryRow>();
-        readonly List<Text> headers = new List<Text>();
+        readonly List<TMP_Text> headers = new List<TMP_Text>();
         int usedEntries, usedHeaders, sibling;
 
         public Selectable First { get; private set; }
@@ -46,10 +47,10 @@ namespace Hadal.UI
         {
             if (usedHeaders == headers.Count)
             {
-                Text t = MenuUIKit.Text(content, string.Empty, 22, MenuUIKit.Amber);
+                TMP_Text t = MenuUIKit.Text(content, string.Empty, 22, MenuUIKit.Amber);
                 headers.Add(t);
             }
-            Text h = headers[usedHeaders++];
+            TMP_Text h = headers[usedHeaders++];
             h.text = text;
             h.gameObject.SetActive(true);
             h.transform.SetSiblingIndex(sibling++);
@@ -59,7 +60,7 @@ namespace Hadal.UI
         {
             if (usedEntries == entries.Count) entries.Add(CreateRow(entries.Count));
             EntryRow row = entries[usedEntries++];
-            row.Title.text = (e.State == EconomyEntryState.Active ? "■ " : "› ") + e.Title;
+            row.Title.text = (e.State == EconomyEntryState.Active ? "» " : "  ") + e.Title;
             row.Price.text = price;
             row.Price.color = affordable ? MenuUIKit.Phosphor : MenuUIKit.Amber;
             row.Details.text = e.Details ?? string.Empty;

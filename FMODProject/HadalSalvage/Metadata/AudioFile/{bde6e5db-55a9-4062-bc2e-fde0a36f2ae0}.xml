@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{bde6e5db-55a9-4062-bc2e-fde0a36f2ae0}">
+		<property name="assetPath">
+			<value>boots_off.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>0.59999999999999998</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{202e2378-e18a-432d-955c-dc6b09aafab9}</destination>
+		</relationship>
+	</object>
+</objects>

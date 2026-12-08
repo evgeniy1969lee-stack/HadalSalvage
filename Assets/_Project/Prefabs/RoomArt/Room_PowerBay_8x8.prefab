@@ -89,6 +89,10 @@ PrefabInstance:
       value: 87
       objectReference: {fileID: 0}
     - target: {fileID: 2575865326265884280, guid: 5a37f741c7cba654f8d79fc4f554ed19, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2575865326265884280, guid: 5a37f741c7cba654f8d79fc4f554ed19, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 87
       objectReference: {fileID: 0}

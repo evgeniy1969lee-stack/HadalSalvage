@@ -1,4 +1,5 @@
 using Hadal.Tools;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,7 +15,7 @@ namespace Hadal.UI
 
         [SerializeField] SuitPatchTool tool;
 
-        Text label;
+        TMP_Text label;
         Image barBack, barFill;
 
         void Awake()

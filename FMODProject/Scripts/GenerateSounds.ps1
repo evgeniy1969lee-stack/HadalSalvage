@@ -107,18 +107,28 @@ public static class PlaceholderSounds
             Normalize(y, 0.85); Write(dir, "heartbeat_loop.wav", y);
         }
 
-        // 3. Фон бездны: низкий гул, строго периодичный (частоты кратны 1/12 Гц).
+        // 3. Фон: мы ВНУТРИ корпуса под толщей воды. Ровное давящее давление (инфранизкие тона без пульсаций —
+        //    никаких «волн прибоя» и «мурчания»), глухой бурый шум за стенкой и редкие тупые удары по корпусу.
+        //    Всё срезано выше ~300 Гц: звук идёт через металл и воду. Частоты кратны 1/12 Гц — петля без шва.
         {
-            double len = 12.0; int n = (int)(len * Rate) + Rate; float[] nz = LowPass(NoiseBuf(len + 1), 220);
+            double len = 12.0; int n = (int)(len * Rate) + Rate;
+            float[] nz = LowPass(LowPass(NoiseBuf(len + 1), 90), 90);
             float[] y = new float[n];
+            double[] knockAt = { 2.7, 7.9, 10.4 }; double[] knockF = { 61, 48, 74 }; double[] knockA = { 0.5, 0.35, 0.25 };
             for (int i = 0; i < n; i++)
             {
                 double t = (double)i / Rate;
-                double s = 0.5 * Math.Sin(2 * Math.PI * (40.0 + 1.0 / 12) * t) + 0.35 * Math.Sin(2 * Math.PI * (57.0 + 5.0 / 12) * t + 1.0)
-                         + 0.25 * Math.Sin(2 * Math.PI * (83.0 + 2.0 / 12) * t) * (0.6 + 0.4 * Math.Sin(2 * Math.PI * (1.0 / 12) * 3 * t));
-                y[i] = (float)(s + nz[i] * 2.2);
+                double s = 0.55 * Math.Sin(2 * Math.PI * (27.0 + 1.0 / 12) * t) + 0.3 * Math.Sin(2 * Math.PI * (38.0 + 2.0 / 12) * t + 1.0)
+                         + 0.12 * Math.Sin(2 * Math.PI * (55.0 + 3.0 / 12) * t + 2.0);
+                double knocks = 0;
+                for (int k = 0; k < knockAt.Length; k++)
+                {
+                    double u = t - knockAt[k];
+                    if (u > 0 && u < 1.5) knocks += knockA[k] * Math.Exp(-u * 5) * Math.Sin(2 * Math.PI * knockF[k] * u);
+                }
+                y[i] = (float)(s + nz[i] * 9.0 + knocks);
             }
-            float[] loop = MakeLoop(y, Rate); Normalize(loop, 0.5); Write(dir, "abyss_bed_loop.wav", loop);
+            float[] loop = MakeLoop(LowPass(LowPass(y, 300), 300), Rate); Normalize(loop, 0.55); Write(dir, "abyss_bed_loop.wav", loop);
         }
 
         // 4. Треск корпуса: скрип металла.
@@ -152,15 +162,16 @@ public static class PlaceholderSounds
             Normalize(y, 0.7); Write(dir, "bubbles.wav", y);
         }
 
-        // 6. Далёкий гул: нарастающий и стихающий.
+        // 6. Далёкий гул: тяжёлый стон давления в толще воды (тональный, без шумового «наката волны»).
         {
-            double len = 7.0; float[] nz = LowPass(NoiseBuf(len), 140); float[] y = new float[nz.Length];
+            double len = 6.0; float[] nz = LowPass(LowPass(NoiseBuf(len), 80), 80); float[] y = new float[nz.Length];
             for (int i = 0; i < y.Length; i++)
             {
-                double t = (double)i / Rate; double env = Swell(t, 0, len);
-                y[i] = (float)((nz[i] * 3.0 + 0.6 * Math.Sin(2 * Math.PI * 33 * t) + 0.4 * Math.Sin(2 * Math.PI * 47 * t + 0.7)) * env);
+                double t = (double)i / Rate; double env = Math.Min(1.0, t / 0.8) * Math.Exp(-Math.Max(0, t - 1.2) * 0.7);
+                double f = 31 - 4 * t / len;
+                y[i] = (float)((0.7 * Math.Sin(2 * Math.PI * f * t) + 0.35 * Math.Sin(2 * Math.PI * f * 1.51 * t + 0.7) + nz[i] * 4.0) * env);
             }
-            Normalize(y, 0.75); Write(dir, "distant_rumble.wav", y);
+            y = LowPass(y, 220); Normalize(y, 0.75); Write(dir, "distant_rumble.wav", y);
         }
 
         // 7. Радио Сталкера: помехи, писк и «бормотание».

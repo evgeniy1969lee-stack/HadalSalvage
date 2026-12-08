@@ -28,6 +28,32 @@ public static class MoreSounds
     static double Thud(double t, double f) { return t < 0 ? 0 : Math.Exp(-t * 22) * Math.Sin(2 * Math.PI * (f + 40 * Math.Exp(-t * 30)) * t); }
     static void Bubbles(float[] y, double t0, double len, int count, double amp) { for (int k = 0; k < count; k++) { double s = t0 + rng.NextDouble() * len, f = 300 + rng.NextDouble() * 900, a = amp * (0.4 + 0.6 * rng.NextDouble()); Add(y, s, t => a * Math.Exp(-t * 30) * Math.Sin(2 * Math.PI * f * (1 + 2.5 * t) * t), 0.15); } }
 
+    // Металлический скрежет створки по раме: шум трения с «прерывистым» прилипанием-проскальзыванием и звон
+    // пластины на её резонансах. clangAt >= 0 — в конце тяжёлый лязг защёлки; start > 0 — сначала щелчок замка.
+    static void Scrape(string d, string name, double start, double dur, double[] partials, double amp, double clangAt)
+    {
+        double len = start + dur + (clangAt >= 0 ? 0.75 : 0.3);
+        var y = Buf(len);
+        if (start > 0) Add(y, 0, t => 0.8 * Metal(t, 2100, 90) + 0.5 * Thud(t, 140), 0.15);
+        var fr = BP(Noise(len), 900, 5200);
+        double[] pa = { 0.5, 0.3, 0.2 };
+        for (int i = 0; i < y.Length; i++)
+        {
+            double t = T(i) - start;
+            if (t <= 0 || t >= dur) continue;
+            double env = Math.Min(1, t / 0.04) * Math.Pow(1 - t / dur, 0.7);
+            double rasp = 0.35 + 0.65 * Math.Pow(0.5 + 0.5 * Math.Sin(2 * Math.PI * (34 + 9 * Math.Sin(2 * Math.PI * 2.3 * t)) * t), 3);
+            double ring = 0; for (int k = 0; k < partials.Length; k++) ring += pa[k] * Math.Sin(2 * Math.PI * partials[k] * (1 + 0.01 * Math.Sin(2 * Math.PI * 3 * t)) * t);
+            y[i] += (float)(amp * env * rasp * (fr[i] * 1.6 + ring * 0.22));
+        }
+        if (clangAt >= 0)
+        {
+            Add(y, clangAt, t => 1.5 * Thud(t, 70) + 0.9 * Metal(t, 380, 7), 0.7);
+            Add(y, clangAt + 0.03, t => 0.5 * Metal(t, 2100, 90), 0.1);
+        }
+        W(d, name, LP(y, 6500), 0.85);
+    }
+
     static void W(string dir, string name, float[] x, double peak)
     {
         Norm(x, peak);
@@ -46,14 +72,16 @@ public static class MoreSounds
         Directory.CreateDirectory(d);
 
         // ---------- игрок ----------
-        for (int v = 0; v < 4; v++)   // шаги магнитных ботинок по металлу, приглушённые водой
+        for (int v = 0; v < 4; v++)   // шаги: тяжёлые магнитные ботинки скафандра — низкое «ТУН» с весом, металл лишь призвуком
         {
-            var y = Buf(0.5); double f = 380 + v * 47, th = 70 + v * 6;
-            Add(y, 0.0, t => 1.2 * Thud(t, th) + 0.45 * Metal(t, f, 16), 0.5);
-            var n = LP(Noise(0.5), 1800); for (int i = 0; i < y.Length; i++) y[i] += (float)(n[i] * 0.5 * Dec(T(i), 0, 40));
-            W(d, "footstep_" + (v + 1) + ".wav", LP(y, 3200), 0.8);
+            var y = Buf(0.75); double th = 42 + v * 3, body = 92 + v * 7, f = 210 + v * 23;
+            Add(y, 0.0, t => 1.7 * Math.Exp(-t * 8.5) * Math.Sin(2 * Math.PI * (th + 28 * Math.Exp(-t * 18)) * t)
+                           + 0.55 * Thud(t, body) + 0.16 * Metal(t, f, 22), 0.75);
+            var n = LP(Noise(0.75), 500); for (int i = 0; i < y.Length; i++) y[i] += (float)(n[i] * 1.4 * Dec(T(i), 0, 28));
+            W(d, "footstep_" + (v + 1) + ".wav", LP(LP(y, 1300), 1300), 0.9);
         }
-        { var n = LP(Noise(5), 700); var y = Buf(5); for (int i = 0; i < y.Length; i++) { double t = T(i); y[i] = (float)(n[i] * (0.55 + 0.45 * Math.Sin(2 * Math.PI * 0.8 * t))); } Bubbles(y, 0, 4.5, 10, 0.08); W(d, "swim_move_loop.wav", Loop(y, R / 2), 0.5); }
+        // движение в воде: ровный глухой поток, без «наката волн» (никакой периодической раскачки громкости)
+        { var n = LP(LP(Noise(5), 420), 420); var y = Buf(5); for (int i = 0; i < y.Length; i++) y[i] = n[i]; Bubbles(y, 0, 4.5, 4, 0.04); W(d, "swim_move_loop.wav", Loop(LP(y, 900), R / 2), 0.45); }
         { var n = BP(Noise(0.9), 200, 1600); var y = Buf(0.9); for (int i = 0; i < y.Length; i++) y[i] = (float)(n[i] * Hump(T(i), 0, 0.85)); Bubbles(y, 0.2, 0.6, 12, 0.3); W(d, "swim_dash.wav", y, 0.7); }
         { var y = Buf(0.7); Add(y, 0, t => 1.3 * Thud(t, 60) + 0.5 * Metal(t, 260, 9), 0.7); Add(y, 0.02, t => 0.25 * Math.Sin(2 * Math.PI * 50 * t) * Math.Exp(-t * 6), 0.6); W(d, "boots_on.wav", LP(y, 2600), 0.8); }
         { var y = Buf(0.6); Add(y, 0, t => 0.6 * Metal(t, 900, 40), 0.2); var n = HP(Noise(0.6), 1500); for (int i = 0; i < y.Length; i++) y[i] += (float)(n[i] * 0.35 * Hump(T(i), 0.03, 0.55)); W(d, "boots_off.wav", y, 0.6); }
@@ -76,25 +104,17 @@ public static class MoreSounds
         { var n = BP(Noise(2.2), 900, 6000); var y = Buf(2.2); for (int i = 0; i < y.Length; i++) { double cr = rng.NextDouble() < 0.006 ? 2.5 : 1.0; y[i] = (float)(n[i] * 0.6 * cr); } Bubbles(y, 0, 2.1, 22, 0.25); W(d, "flare_burn_loop.wav", Loop(y, R / 4), 0.45); }
 
         // ---------- шкаф, инвентарь ----------
-        {
-            var y = Buf(1.7); double ph = 0;
-            for (int i = 0; i < (int)(0.9 * R); i++) { double t = T(i); ph += 2 * Math.PI * (260 + 90 * Math.Sin(Math.PI * t / 0.9)) / R; double s = 0; for (int h = 1; h < 7; h++) s += Math.Sin(h * ph) / h; y[i] = (float)(0.4 * s * Hump(t, 0, 0.9) * (0.6 + 0.4 * Math.Sin(2 * Math.PI * 30 * t))); }
-            Add(y, 1.05, t => 1.4 * Thud(t, 75) + 0.8 * Metal(t, 340, 8), 0.65);
-            W(d, "locker_enter.wav", LP(y, 4000), 0.85);
-        }
-        {
-            var y = Buf(1.3); Add(y, 0, t => 0.7 * Metal(t, 1700, 55), 0.1); double ph = 0;
-            for (int i = (int)(0.15 * R); i < y.Length; i++) { double t = T(i) - 0.15; ph += 2 * Math.PI * (300 - 80 * t) / R; double s = 0; for (int h = 1; h < 7; h++) s += Math.Sin(h * ph) / h; y[i] += (float)(0.35 * s * Hump(t, 0, 1.1)); }
-            W(d, "locker_exit.wav", LP(y, 4000), 0.75);
-        }
+        // шкаф: БЕЗ тонального «стона» петель. Закрыть = металлический скрежет створки по раме + тяжёлый лязг защёлки.
+        Scrape(d, "locker_enter.wav", 0.0, 0.85, new[] { 612.0, 1418.0, 2290.0 }, 1.0, 0.9);
+        Scrape(d, "locker_exit.wav", 0.12, 0.55, new[] { 540.0, 1290.0, 2610.0 }, 0.7, -1);
         { var y = Buf(0.45); for (int k = 0; k < 14; k++) { double s = k * 0.025; Add(y, s, t => N() * Math.Exp(-t * 300), 0.02); } var n = BP(Noise(0.45), 500, 3000); for (int i = 0; i < y.Length; i++) y[i] += (float)(n[i] * 0.3 * Hump(T(i), 0, 0.45)); W(d, "inventory_open.wav", y, 0.45); }
         { var y = Buf(0.35); for (int k = 0; k < 10; k++) { double s = k * 0.022; Add(y, s, t => N() * Math.Exp(-t * 300), 0.02); } Add(y, 0.25, t => 0.6 * Thud(t, 160), 0.1); W(d, "inventory_close.wav", y, 0.45); }
 
         // ---------- эмбиент ----------
-        {   // гул станции: вентиляция и машины, строго периодичный (частоты кратны 1/8 Гц)
-            double len = 8; var nz = LP(HP(Noise(len + 1), 120), 900); var y = Buf(len + 1);
-            for (int i = 0; i < y.Length; i++) { double t = T(i); y[i] = (float)(0.5 * Math.Sin(2 * Math.PI * 60 * t) + 0.25 * Math.Sin(2 * Math.PI * 120 * t) + 0.12 * Math.Sin(2 * Math.PI * 180.125 * t) + nz[i] * 2.0 * (0.8 + 0.2 * Math.Sin(2 * Math.PI * 0.25 * t))); }
-            W(d, "station_hum_loop.wav", Loop(y, R), 0.4);
+        {   // жизнеобеспечение за переборкой: глухой ровный поток воздуха, без жужжания 60/120 Гц и без пульсаций
+            double len = 8; var nz = LP(LP(HP(Noise(len + 1), 60), 350), 350); var y = Buf(len + 1);
+            for (int i = 0; i < y.Length; i++) { double t = T(i); y[i] = (float)(nz[i] * 3.0 + 0.08 * Math.Sin(2 * Math.PI * 44.875 * t)); }
+            W(d, "station_hum_loop.wav", Loop(y, R), 0.35);
         }
         { var y = Buf(1.8); for (int k = 0; k < 3; k++) { double s = k * (0.35 + rng.NextDouble() * 0.2), f = 210 + rng.NextDouble() * 80; Add(y, s, t => Metal(t, f, 7) + 0.8 * Thud(t, 70), 1.2); } W(d, "metal_knock.wav", LP(y, 1800), 0.75); }
         { var y = Buf(2.4); for (int k = 0; k < 6; k++) { double s = rng.NextDouble() * 2.1, f = 1400 + rng.NextDouble() * 900; Add(y, s, t => Math.Exp(-t * 35) * Math.Sin(2 * Math.PI * f * (1 - 0.35 * t) * t), 0.2); } W(d, "drips.wav", y, 0.55); }

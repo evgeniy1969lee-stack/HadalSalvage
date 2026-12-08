@@ -34,7 +34,9 @@ namespace Hadal.Player
         public bool InteractPressed => InputEnabled && interact.WasPressedThisFrame();
 
         /// <summary>Читаемое имя клавиши взаимодействия для подсказки на HUD.</summary>
-        public string InteractKeyLabel => interact.GetBindingDisplayString(0);
+        /// <remarks>Латиницей и без учёта раскладки ОС (на русской GetBindingDisplayString дал бы «У» вместо E).</remarks>
+        public string InteractKeyLabel =>
+            InputControlPath.ToHumanReadableString(interact.bindings[0].effectivePath, InputControlPath.HumanReadableStringOptions.OmitDevice);
 
         void Awake()
         {

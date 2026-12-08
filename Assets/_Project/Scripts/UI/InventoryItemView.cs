@@ -1,4 +1,5 @@
 using Hadal.Core;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -16,7 +17,7 @@ namespace Hadal.UI
 
         RectTransform rt, iconRt;
         Image fill, icon;
-        Text label;
+        TMP_Text label;
         CanvasGroup group;
 
         /// <summary>Какое размещение рисует этот вид (для поиска под курсором и подсветки).</summary>
@@ -52,8 +53,9 @@ namespace Hadal.UI
 
             label = InventoryUIKit.Label(rt, "Label", 13, TextAnchor.LowerLeft, Color.white, Vector2.zero, Vector2.zero);
             InventoryUIKit.Stretch(label.rectTransform, 4f);
-            label.resizeTextForBestFit = true; label.resizeTextMinSize = 8; label.resizeTextMaxSize = 14;
-            label.gameObject.AddComponent<Outline>().effectColor = new Color(0f, 0f, 0f, 0.9f);
+            label.enableAutoSizing = true; label.fontSizeMin = 8; label.fontSizeMax = 14;
+            // Тёмная подложка букв средствами TMP (Outline-компонент uGUI на TMP не работает).
+            label.outlineWidth = 0.25f; label.outlineColor = new Color32(0, 0, 0, 230);
         }
 
         /// <summary>Подгоняет размер и содержимое под предмет; <paramref name="step"/> = клетка + зазор.</summary>

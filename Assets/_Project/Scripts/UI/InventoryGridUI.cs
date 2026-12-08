@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Hadal.Core;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -26,7 +27,7 @@ namespace Hadal.UI
         [SerializeField] float spacing = 3f;
 
         RectTransform panel, gridRect;
-        Text title, pouchCaption, footer;
+        TMP_Text title, pouchCaption, footer;
         Image[] cells = System.Array.Empty<Image>();
         readonly List<GameObject> pouchEdges = new List<GameObject>(4);
         readonly List<InventoryItemView> views = new List<InventoryItemView>();

@@ -1,6 +1,7 @@
 using Hadal.Audio;
 using Hadal.Core;
 using Hadal.Player;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;

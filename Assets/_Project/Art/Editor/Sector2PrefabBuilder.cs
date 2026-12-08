@@ -53,7 +53,8 @@ namespace Hadal.Art.Editor
             var root = Root(name, out var model);
             foreach (var mf in model.GetComponentsInChildren<MeshFilter>())
             {
-                if (mf.name.EndsWith("_Water")) continue;   // вода: не твёрдая
+                // Вода на полу внутри отсеков убрана (решение 2026-12-08): корпус держит давление, внутри сухо.
+                if (mf.name.EndsWith("_Water")) { mf.gameObject.SetActive(false); continue; }
                 mf.gameObject.AddComponent<MeshCollider>();
             }
             SetStatic(root);

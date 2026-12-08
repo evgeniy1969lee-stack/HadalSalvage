@@ -1,6 +1,7 @@
 using System;
 using Hadal.Core;
 using Hadal.Player;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -23,7 +24,7 @@ namespace Hadal.UI
         InventoryGridUI playerGrid, lootGrid;
         InventoryDragController drag;
         GameObject window;
-        Text hints, info, speed;
+        TMP_Text hints, info, speed;
         InputAction toggle, close;
         IInventory playerInv;
         int lastKey = -1;
@@ -191,7 +192,7 @@ namespace Hadal.UI
 
         static void CenterAnchor(RectTransform rt) => rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
 
-        static Text BottomText(Transform parent, string name, int size, float y, Color color)
+        static TMP_Text BottomText(Transform parent, string name, int size, float y, Color color)
         {
             var t = InventoryUIKit.Label(parent, name, size, TextAnchor.MiddleCenter, color, Vector2.zero, new Vector2(1500f, 36f));
             var rt = t.rectTransform;
