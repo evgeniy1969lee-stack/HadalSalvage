@@ -6,7 +6,8 @@
     "UnityEditor.TestRunner",
     "Unity.AI.Navigation",
     "HadalSalvage.Core",
-    "HadalSalvage.Runtime"
+    "HadalSalvage.Runtime",
+    "HadalSalvage.EditorTools"
   ],
   "includePlatforms": [
     "Editor"
