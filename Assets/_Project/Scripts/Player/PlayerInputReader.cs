@@ -16,7 +16,7 @@ namespace Hadal.Player
         InputActionMap map;
         InputAction move, mouseLook, stickLook, vertical, sprint, holdBreath, toggleBoots, interact;
 
-        /// <summary>Карта действий — для будущего меню переназначения клавиш (Задача 8).</summary>
+        /// <summary>Карта действий игрока (клавиши переназначаются через <see cref="InputRebindRegistry"/>).</summary>
         public InputActionMap Map => map;
 
         public bool InputEnabled { get; private set; } = true;
@@ -36,7 +36,17 @@ namespace Hadal.Player
         /// <summary>Читаемое имя клавиши взаимодействия для подсказки на HUD.</summary>
         public string InteractKeyLabel => interact.GetBindingDisplayString(0);
 
-        void Awake() => BuildActions();
+        void Awake()
+        {
+            BuildActions();
+            // Переназначение в меню настроек; сохранённая раскладка накладывается тут же.
+            InputRebindRegistry.Register(move, "Движение", "вперёд", "назад", "влево", "вправо");
+            InputRebindRegistry.Register(vertical, "Всплыть / погрузиться", "погрузиться", "всплыть");
+            InputRebindRegistry.Register(sprint, "Рывок");
+            InputRebindRegistry.Register(holdBreath, "Задержать дыхание");
+            InputRebindRegistry.Register(toggleBoots, "Магнитные ботинки");
+            InputRebindRegistry.Register(interact, "Взаимодействие");
+        }
 
         void OnEnable()
         {
@@ -50,7 +60,12 @@ namespace Hadal.Player
             SetCursorLocked(false);
         }
 
-        void OnDestroy() => map?.Dispose();
+        void OnDestroy()
+        {
+            if (map == null) return;
+            foreach (InputAction a in map.actions) InputRebindRegistry.Unregister(a);
+            map.Dispose();
+        }
 
         void Update()
         {

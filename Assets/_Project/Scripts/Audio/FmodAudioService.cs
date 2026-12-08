@@ -47,6 +47,24 @@ namespace Hadal.Audio
 
         public IAudioEmitter CreateEmitter(string eventPath, Transform follow) => new FmodEmitter(this, eventPath, follow);
 
+        public void SetBusVolume(string busPath, float linearGain)
+        {
+            if (TryGetBus(busPath, out Bus bus)) bus.setVolume(Mathf.Max(0f, linearGain));
+        }
+
+        public void SetBusPaused(string busPath, bool paused)
+        {
+            if (TryGetBus(busPath, out Bus bus)) bus.setPaused(paused);
+        }
+
+        bool TryGetBus(string path, out Bus bus)
+        {
+            FMOD.RESULT r = RuntimeManager.StudioSystem.getBus(path, out bus);
+            if (r == FMOD.RESULT.OK && bus.isValid()) return true;
+            WarnOnce("нет шины " + path + ": " + r);
+            return false;
+        }
+
         internal void WarnOnce(string message)
         {
             if (warned.Add(message)) Debug.LogWarning("[Hadal/Audio] FMOD: " + message);

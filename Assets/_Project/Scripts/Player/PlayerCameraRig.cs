@@ -53,6 +53,8 @@ namespace Hadal.Player
         public float BaseFov { get => baseFov; set => baseFov = Mathf.Clamp(value, 40f, 120f); }
         public float MouseSensitivity { get => mouseSensitivity; set => mouseSensitivity = Mathf.Max(0f, value); }
         public bool InvertY { get => invertY; set => invertY = value; }
+        /// <summary>Множитель чувствительности из настроек игрока (мышь и стик); базовые значения остаются в инспекторе.</summary>
+        public float LookSensitivityScale { get; set; } = 1f;
         public float ComfortScale { get => comfortScale; set => comfortScale = Mathf.Clamp01(value); }
         public float Yaw => yaw;
         public float Pitch => pitch;
@@ -90,7 +92,7 @@ namespace Hadal.Player
 
             if (!lookLocked)
             {
-                Vector2 look = input.MouseDelta * mouseSensitivity + input.StickLook * (stickSensitivity * dt);
+                Vector2 look = (input.MouseDelta * mouseSensitivity + input.StickLook * (stickSensitivity * dt)) * LookSensitivityScale;
                 yaw += look.x;
                 pitch = Mathf.Clamp(pitch + (invertY ? look.y : -look.y), -pitchLimit, pitchLimit);
             }

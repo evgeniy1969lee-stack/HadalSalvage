@@ -6073,6 +6073,8 @@ GameObject:
   - component: {fileID: 5619864948857150091}
   - component: {fileID: 5556304644841221166}
   - component: {fileID: 7559308283712788865}
+  - component: {fileID: 9027667770127951343}
+  - component: {fileID: 6611260895611745315}
   m_Layer: 0
   m_Name: PlayerRig
   m_TagString: Untagged
@@ -6181,6 +6183,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 594049a08bea3e84b90391330b8a11cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hadal.Audio.InteractionAudio
+--- !u!114 &9027667770127951343
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4284724587738822308}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5160207d1687c224ca2afef8b3646247, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Hadal.UI.SettingsMenuUI
+  sortingOrder: 92
+--- !u!114 &6611260895611745315
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4284724587738822308}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec16c08879ce0374e86cfc7b9d65586a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Hadal.UI.PauseMenuUI
+  settings: {fileID: 9027667770127951343}
+  sortingOrder: 90
 --- !u!1 &4562161980108101185
 GameObject:
   m_ObjectHideFlags: 0

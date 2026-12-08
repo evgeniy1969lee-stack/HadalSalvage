@@ -65,6 +65,7 @@ namespace Hadal.Tools
             toggle.AddBinding("<Keyboard>/t");
             toggle.AddBinding("<Keyboard>/f");
             toggle.AddBinding("<Gamepad>/dpadUp");
+            InputRebindRegistry.Register(toggle, "Фонарь");
             ApplyLight();
         }
 
@@ -81,7 +82,11 @@ namespace Hadal.Tools
             LockerHidable.PlayerHiddenChanged -= OnPlayerHidden;
         }
 
-        void OnDestroy() => toggle?.Dispose();
+        void OnDestroy()
+        {
+            InputRebindRegistry.Unregister(toggle);
+            toggle?.Dispose();
+        }
 
         /// <summary>Подзарядка (батарейка из лута Dev 1). amount — доля 0..1.</summary>
         public void Recharge(float amount)

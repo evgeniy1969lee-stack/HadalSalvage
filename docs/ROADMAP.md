@@ -10,7 +10,7 @@
 | 5 | Нед. 5 | Модули Сектора 2 в Blender | sonnet | medium | Claude Code (Max) + MCP for Blender | сделана (FBX, материалы, префабы RoomArt, шкаф с LockerHidable, витрина в песочнице) |
 | 6 | Нед. 6 | Шейдер визора шлема | opus | xhigh + ultrathink | Claude Code (Max) | сделана (проверена в Play Mode; Shader Graph-версия: схема в docs/VISOR_SHADERGRAPH.md, граф руками не собран; FPS на GTX 1060/Steam Deck не мерили) |
 | 7 | Нед. 7 | FMOD: дыхание, окклюзия, эмбиент | sonnet | high | Claude Code (Max) | сделана (FMOD подключён, 34 события; звуки — заглушки) |
-| 8 | Нед. 8 | Подлодка-хаб, меню, настройки | sonnet | medium | Claude Code (Max) | не начата |
+| 8 | Нед. 8 | Подлодка-хаб, меню, настройки | sonnet | medium | Claude Code (Max) | сделана |
 | 9 | Мес. 3 | SFX-библия и сценарий трейлера | Sonnet 5.5 | Medium | Claude Pro (браузер, Project) | не начата |
 | 10 | Мес. 4–7 | Секторы 1/3/4, Левиафан за стеклом, финал | sonnet (Левиафан: opus) | high (Левиафан) | Claude Code (Max) | не начата |
 | 11 | Мес. 8 | Оптимизация под Steam Deck, 60+ FPS | opus | high | Claude Code (Max) | не начата |

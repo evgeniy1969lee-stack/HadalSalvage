@@ -122,6 +122,7 @@ namespace Hadal.EditorTools.Dev2
             patchTool = Task4ToolsBuilder.Add(root, camGo, input);  // заплатка скафандра + окно рюкзака
             Task6VisorBuilder.Add(root, camGo, cam);                 // стекло визора + строка O2/глубины
             Task7AudioBuilder.Add(root);                             // дыхание и сердцебиение (FMOD)
+            Task8UIBuilder.Add(root);                                // пауза и настройки
         }
 
         static void BuildHud(GameObject root, PlayerInteractionRaycaster raycaster, PlayerInputReader input)

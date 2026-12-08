@@ -66,6 +66,9 @@ namespace Hadal.Tools
             scroll = new InputAction("CycleScroll", InputActionType.Value, "<Mouse>/scroll/y");
             cycleNext = new InputAction("CycleNext", InputActionType.Button, "<Gamepad>/dpad/right");
             cyclePrev = new InputAction("CyclePrev", InputActionType.Button, "<Gamepad>/dpad/left");
+            InputRebindRegistry.Register(selectHarpoon, "Инструмент: гарпун");
+            InputRebindRegistry.Register(selectCutter, "Инструмент: резак");
+            InputRebindRegistry.Register(selectPatch, "Инструмент: заплатка");
         }
 
         void OnEnable()
@@ -81,6 +84,7 @@ namespace Hadal.Tools
 
         void OnDestroy()
         {
+            InputRebindRegistry.Unregister(selectHarpoon); InputRebindRegistry.Unregister(selectCutter); InputRebindRegistry.Unregister(selectPatch);
             selectHarpoon?.Dispose(); selectCutter?.Dispose(); selectPatch?.Dispose(); scroll?.Dispose(); cycleNext?.Dispose(); cyclePrev?.Dispose();
         }
 

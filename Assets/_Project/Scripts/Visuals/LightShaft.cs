@@ -31,6 +31,9 @@ namespace Hadal.Visuals
 
         public float Strength { get => strength; set => strength = value; }
 
+        /// <summary>Общий множитель всех лучей из настройки «Качество тумана» (0 — лучи не рисуются вовсе).</summary>
+        public static float QualityScale = 1f;
+
         void Awake()
         {
             source = GetComponent<Light>();
@@ -61,7 +64,7 @@ namespace Hadal.Visuals
 
         void LateUpdate()
         {
-            float k = source.enabled && source.type == LightType.Spot ? Mathf.Clamp01(source.intensity / referenceIntensity) * strength : 0f;
+            float k = source.enabled && source.type == LightType.Spot ? Mathf.Clamp01(source.intensity / referenceIntensity) * strength * QualityScale : 0f;
             shaftRenderer.enabled = k > 0.003f;
             if (!shaftRenderer.enabled) return;
 

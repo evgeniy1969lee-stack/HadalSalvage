@@ -32,6 +32,16 @@ namespace Hadal.Audio
         public void PlayOneShot(string eventPath, Vector3 position, string parameter, float value) => PlayOneShot(eventPath, position);
 
         public IAudioEmitter CreateEmitter(string eventPath, Transform follow) => new NullEmitter(eventPath);
+
+        public readonly Dictionary<string, float> BusVolumes = new Dictionary<string, float>();
+        public readonly HashSet<string> PausedBuses = new HashSet<string>();
+
+        public void SetBusVolume(string busPath, float linearGain) => BusVolumes[busPath] = linearGain;
+
+        public void SetBusPaused(string busPath, bool paused)
+        {
+            if (paused) PausedBuses.Add(busPath); else PausedBuses.Remove(busPath);
+        }
     }
 
     public sealed class NullEmitter : IAudioEmitter

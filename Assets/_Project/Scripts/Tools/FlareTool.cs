@@ -1,5 +1,6 @@
 using System;
 using Hadal.Core;
+using Hadal.Player;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -41,11 +42,16 @@ namespace Hadal.Tools
             count = startCount;
             throwAction = new InputAction("FlareThrow", InputActionType.Button, "<Keyboard>/g");
             throwAction.AddBinding("<Gamepad>/dpad/down");
+            InputRebindRegistry.Register(throwAction, "Бросить шашку");
         }
 
         void OnEnable() => throwAction.Enable();
         void OnDisable() => throwAction.Disable();
-        void OnDestroy() => throwAction?.Dispose();
+        void OnDestroy()
+        {
+            InputRebindRegistry.Unregister(throwAction);
+            throwAction?.Dispose();
+        }
 
         public void AddFlares(int amount)
         {

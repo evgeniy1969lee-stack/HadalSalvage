@@ -88,6 +88,7 @@ namespace Hadal.Tools
             reload = new InputAction("HarpoonReload", InputActionType.Button);
             reload.AddBinding("<Keyboard>/r");
             reload.AddBinding("<Gamepad>/buttonSouth");
+            InputRebindRegistry.Register(reload, "Перезарядка гарпуна");
             SetViewModel();
         }
 
@@ -101,6 +102,7 @@ namespace Hadal.Tools
 
         void OnDestroy()
         {
+            InputRebindRegistry.Unregister(reload);
             fire?.Dispose(); reload?.Dispose();
             if (projectile != null) Destroy(projectile.gameObject);
         }

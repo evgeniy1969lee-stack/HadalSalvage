@@ -39,6 +39,7 @@ namespace Hadal.UI
             if (input == null) input = GetComponentInParent<PlayerInputReader>();
             toggle = new InputAction("InventoryToggle", InputActionType.Button, "<Keyboard>/tab");
             toggle.AddBinding("<Gamepad>/select");
+            InputRebindRegistry.Register(toggle, "Рюкзак");
             close = new InputAction("InventoryClose", InputActionType.Button, "<Keyboard>/escape");
             BuildUI();
         }
@@ -58,6 +59,7 @@ namespace Hadal.UI
 
         void OnDestroy()
         {
+            InputRebindRegistry.Unregister(toggle);
             toggle?.Dispose(); close?.Dispose();
             if (playerInv != null) playerInv.Changed -= RefreshSpeed;
         }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Hadal.Core;
+using Hadal.Player;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -67,6 +68,7 @@ namespace Hadal.Tools
 
             toggle = new InputAction("SonarToggle", InputActionType.Button, "<Keyboard>/q");
             toggle.AddBinding("<Gamepad>/dpad/up");
+            InputRebindRegistry.Register(toggle, "Наручный сонар");
             ping = new InputAction("SonarPing", InputActionType.Button, "<Mouse>/leftButton");
             ping.AddBinding("<Gamepad>/rightTrigger");
         }
@@ -79,7 +81,11 @@ namespace Hadal.Tools
             if (ToolSelector.SonarRaised) ToolSelector.SetSonarRaised(false);
         }
 
-        void OnDestroy() { toggle?.Dispose(); ping?.Dispose(); }
+        void OnDestroy()
+        {
+            InputRebindRegistry.Unregister(toggle);
+            toggle?.Dispose(); ping?.Dispose();
+        }
 
         void Update()
         {
