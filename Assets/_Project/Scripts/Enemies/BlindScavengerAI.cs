@@ -60,11 +60,16 @@ namespace HadalSalvage.Enemies
             _patrolPoints ??= patrolPoints;
         }
 
-        private void OnEnable() => NoiseBus.OnNoiseEmitted += HearNoise;
+        private void OnEnable()
+        {
+            NoiseBus.OnNoiseEmitted += HearNoise;
+            SonarProvider.RegisterTarget(this, SonarBlipType.Enemy);
+        }
 
         private void OnDisable()
         {
             NoiseBus.OnNoiseEmitted -= HearNoise;
+            SonarProvider.UnregisterTarget(this);
             if (CanNavigate)
             {
                 _agent.ResetPath();

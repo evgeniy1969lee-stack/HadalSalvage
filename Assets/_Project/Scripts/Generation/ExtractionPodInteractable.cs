@@ -1,5 +1,6 @@
 using System;
 using HadalSalvage.Core;
+using HadalSalvage.Enemies;
 using UnityEngine;
 
 namespace HadalSalvage.Generation
@@ -31,11 +32,16 @@ namespace HadalSalvage.Generation
         /// <summary>Raised once after the session is marked successfully evacuated.</summary>
         public event Action<PlayerContext> OnExtractionSucceeded;
 
-        private void OnEnable() => PlayerVitalsEvents.OnPlayerDied += CancelExtraction;
+        private void OnEnable()
+        {
+            PlayerVitalsEvents.OnPlayerDied += CancelExtraction;
+            SonarProvider.RegisterTarget(this, SonarBlipType.Extraction);
+        }
 
         private void OnDisable()
         {
             PlayerVitalsEvents.OnPlayerDied -= CancelExtraction;
+            SonarProvider.UnregisterTarget(this);
             CancelExtraction();
         }
 

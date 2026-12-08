@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using HadalSalvage.Core;
 using HadalSalvage.Core.Data;
+using HadalSalvage.Enemies;
 using HadalSalvage.Generation;
 using UnityEngine;
 
@@ -25,6 +26,10 @@ namespace HadalSalvage.Inventory
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetEvents() => OnLootPanelRequested = null;
+
+        private void OnEnable() => SonarProvider.RegisterTarget(this, SonarBlipType.HighValueLoot);
+
+        private void OnDisable() => SonarProvider.UnregisterTarget(this);
 
         public void Configure(BiomeGenerationConfig sectorConfig, int seed)
         {
