@@ -92,11 +92,12 @@ namespace Hadal.Player
                 GameObject owner = playerBody != null ? playerBody.gameObject : gameObject;
                 if (cachedContext == null || cachedContext.PlayerObject != owner)
                 {
+                    Transform rigRoot = owner.transform.root;
                     cachedContext = new PlayerContext(
                         owner,
                         cameraTransform: viewCamera != null ? viewCamera.transform : null,
-                        damageable: owner.GetComponentInChildren<IDamageable>(),
-                        lightState: owner.GetComponentInChildren<IPlayerLightState>());
+                        damageable: rigRoot.GetComponentInChildren<IDamageable>(true),
+                        lightState: rigRoot.GetComponentInChildren<IPlayerLightState>(true));
                 }
 
                 return cachedContext;

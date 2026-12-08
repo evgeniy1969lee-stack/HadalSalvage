@@ -3,7 +3,10 @@
   "rootNamespace": "HadalSalvage.EditorTools",
   "references": [
     "HadalSalvage.Core",
-    "HadalSalvage.Runtime"
+    "HadalSalvage.Runtime",
+    "Unity.AI.Navigation",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime"
   ],
   "includePlatforms": [
     "Editor"

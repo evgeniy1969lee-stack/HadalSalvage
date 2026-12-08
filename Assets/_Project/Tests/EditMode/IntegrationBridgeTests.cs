@@ -3,10 +3,13 @@ using HadalSalvage.Core;
 using HadalSalvage.Core.Data;
 using HadalSalvage.Economy;
 using HadalSalvage.EditorTools;
+using HadalSalvage.Generation;
 using HadalSalvage.Inventory;
 using NUnit.Framework;
+using Unity.AI.Navigation;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.AI;
 
 namespace HadalSalvage.Tests.EditMode
 {
@@ -123,6 +126,59 @@ namespace HadalSalvage.Tests.EditMode
             Assert.That(RoomValidatorWindow.GetWrapperNameForAssetPath("Assets/_Project/Prefabs/RoomArt/Corridor_Corner_L.prefab"), Is.EqualTo("Room_Corridor_Corner_L"));
             Assert.That(RoomValidatorWindow.GetWrapperNameForAssetPath("Assets/_Project/Prefabs/RoomArt/Room_PowerBay_8x8.prefab"), Is.EqualTo("Room_PowerBay_8x8"));
             Assert.That(RoomValidatorWindow.GetWrapperNameForAssetPath("Assets/_Project/Prefabs/RoomArt/Room_MedBay_Art.prefab"), Is.EqualTo("Room_MedBay"));
+        }
+
+        [Test]
+        public void Sector2DemoBiome_GeneratesValidNavMeshWalkableFloorFromStartToExtraction()
+        {
+            var biome = AssetDatabase.LoadAssetAtPath<BiomeGenerationConfig>("Assets/_Project/Data/Biomes/Sector2_DemoBiome.asset");
+            Assert.That(biome, Is.Not.Null, "Sector2_DemoBiome.asset must exist.");
+            Assert.That(biome.RoomPool.Count, Is.EqualTo(5));
+            Assert.That(biome.LootTable.Count, Is.GreaterThanOrEqualTo(5));
+
+            int navLayer = LayerMask.NameToLayer("NavMeshWalkable");
+            Assert.That(navLayer, Is.EqualTo(8));
+            Assert.That(RoomPrefabValidation.Validate(biome.StartAirlockPrefab, navLayer), Is.All.Null);
+            Assert.That(RoomPrefabValidation.Validate(biome.ExtractionPodPrefab, navLayer), Is.All.Null);
+            for (int i = 0; i < biome.RoomPool.Count; i++)
+            {
+                Assert.That(RoomPrefabValidation.Validate(biome.RoomPool[i].roomPrefab, navLayer), Is.All.Null,
+                    $"Room {biome.RoomPool[i].roomPrefab.name} failed validation.");
+            }
+
+            var root = new GameObject("DemoBiomeGenTest");
+            try
+            {
+                var surface = root.AddComponent<NavMeshSurface>();
+                surface.collectObjects = CollectObjects.Children;
+                surface.useGeometry = NavMeshCollectGeometry.PhysicsColliders;
+                surface.layerMask = 1 << navLayer;
+
+                var generator = root.AddComponent<StationFloorGenerator>();
+                generator.ConfigureRuntimeReferences(biome, surface, root.transform);
+
+                GeneratedFloorContext floor = generator.GenerateFloor(202608, biome, bakeNavMesh: true);
+                Assert.That(floor, Is.Not.Null);
+                Assert.That(floor.NavMeshBaked, Is.True);
+                Assert.That(floor.SpawnedRooms.Count, Is.GreaterThanOrEqualTo(10));
+                Assert.That(floor.ExtractionPod, Is.Not.Null);
+                Assert.That(floor.Layout.ExtractionGraphDepth, Is.GreaterThanOrEqualTo(4));
+                Assert.That(floor.EnemySpawnPoints.Count, Is.GreaterThanOrEqualTo(2));
+
+                Assert.That(NavMesh.SamplePosition(floor.StartRoom.transform.position, out NavMeshHit startHit, 2f, NavMesh.AllAreas), Is.True);
+                Assert.That(NavMesh.SamplePosition(floor.ExtractionRoom.transform.position, out NavMeshHit extractHit, 2f, NavMesh.AllAreas), Is.True);
+
+                var path = new NavMeshPath();
+                Assert.That(NavMesh.CalculatePath(startHit.position, extractHit.position, NavMesh.AllAreas, path), Is.True);
+                Assert.That(path.status, Is.EqualTo(NavMeshPathStatus.PathComplete),
+                    "StartAirlock and ExtractionPod must be connected by a complete baked NavMesh across Dev 2 RoomArt prefabs.");
+
+                generator.ClearFloor();
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+            }
         }
 
         private LootItemData CreateLoot(string id, int width, int height, float weightKg, int baseValue)

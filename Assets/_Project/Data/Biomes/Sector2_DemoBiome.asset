@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44db7a0f2e0612f42abfa71a69f02d1d, type: 3}
+  m_Name: Sector2_DemoBiome
+  m_EditorClassIdentifier: HadalSalvage.Core::HadalSalvage.Core.Data.BiomeGenerationConfig
+  sectorIndex: 2
+  biomeId: sector_2_aquatis_demo
+  displayNameLocKey: "\u0421\u0435\u043A\u0442\u043E\u0440 2 \xB7 \u042D\u043D\u0435\u0440\u0433\u043E\u0431\u043B\u043E\u043A
+    \xAB\u0410\u043A\u0432\u0430\u0442\u0438\u0441\xBB"
+  pressureOxygenMultiplier: 1.15
+  enablePanicHallucinations: 0
+  targetRoomCount: 12
+  minExtractionDepth: 4
+  gridStepMeters: 4
+  boundsCollisionTolerance: 0.05
+  maxPlacementAttempts: 250
+  startAirlockPrefab: {fileID: 1209975539228631555, guid: 0558045c35c87094097a0e40f51aab39, type: 3}
+  extractionPodPrefab: {fileID: 6820125979777973776, guid: a42f9a9ea8b0f924e884589cab311aaa, type: 3}
+  deadEndBulkheadPrefab: {fileID: 3746221899907037205, guid: d97af4d19082fe840987aa90cda15ac9, type: 3}
+  roomPool:
+  - roomPrefab: {fileID: 6397979326555165386, guid: 73d0c1c1e1ec1104da6c6ee862696b4d, type: 3}
+    weight: 3
+    maxInstances: 0
+  - roomPrefab: {fileID: 2652769070530142303, guid: 31261522cda79c4488063fff71f050ac, type: 3}
+    weight: 2.2
+    maxInstances: 0
+  - roomPrefab: {fileID: 2698419341938445645, guid: 345cae6e2ff55c644833e66525d37277, type: 3}
+    weight: 3
+    maxInstances: 0
+  - roomPrefab: {fileID: 5631824019742441985, guid: 5742e9eb25a29784a85ac0333d3cde60, type: 3}
+    weight: 4
+    maxInstances: 0
+  - roomPrefab: {fileID: 1720702126172820757, guid: 1bc5ef284f1a8544da140a5b5c714edf, type: 3}
+    weight: 2.5
+    maxInstances: 3
+  lootTable:
+  - item: {fileID: 11400000, guid: 4e73d991a58ea1c4192142733b0ace3e, type: 2}
+    weight: 1.5
+  - item: {fileID: 11400000, guid: 7bbb9aaa0e0cd4941b584c3d1a3460e2, type: 2}
+    weight: 1.5
+  - item: {fileID: 11400000, guid: 24b534eedbfdb52458575eeecd58f7f1, type: 2}
+    weight: 2.5
+  - item: {fileID: 11400000, guid: f04aeff2b63fa3a4cbad5f4c61d42425, type: 2}
+    weight: 1.5
+  - item: {fileID: 11400000, guid: d97820159a9c1344484cfc1afb98461a, type: 2}
+    weight: 2.5
+  - item: {fileID: 11400000, guid: 39c16ada84e65f54fb44515a2555cdde, type: 2}
+    weight: 1.5
+  enemySpawns:
+  - enemy: {fileID: 11400000, guid: a63bad5ba25d89940975f9349d6ee938, type: 2}
+    minCount: 1
+    maxCount: 1
+  - enemy: {fileID: 11400000, guid: 10a0c01c9a7035c4fb38e8d047746808, type: 2}
+    minCount: 1
+    maxCount: 1

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42174f42d4083a047a55d4be55ccab22, type: 3}
+  m_Name: EnemyConfig_BlindScavenger
+  m_EditorClassIdentifier: HadalSalvage.Core::HadalSalvage.Core.Data.EnemyConfigData
+  enemyId: enemy_blind_scavenger
+  displayNameLocKey: enemy.unknown.name
+  archetype: 0
+  minSectorTier: 1
+  patrolSpeed: 2
+  investigateSpeed: 3.8
+  chaseSpeed: 4.2
+  hearingMultiplier: 1
+  visionRangeDark: 8
+  visionRangeLitMultiplier: 2.5
+  visionHalfAngleDeg: 55
+  lockerMemoryWindowSeconds: 2.5
+  panicBreathDetectRadius: 3.5
+  attackRange: 1.8
+  attackCooldownSeconds: 1.5
+  primaryDamageType: 1
+  damageAmount: 20
+  harpoonStunSeconds: 3.5
+  isKillable: 0
+  enemyPrefab: {fileID: 8020291832947529504, guid: 794dbc089ffc843478d6a9ec4212f46d, type: 3}
