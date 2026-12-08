@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{3722388c-6aa9-40c2-913e-7a2c5a95b80a}">
+		<property name="name">
+			<value>OxygenRatio</value>
+		</property>
+		<relationship name="folder">
+			<destination>{237d69a9-3bae-4064-b3f2-5a342af7e178}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{e2534d7a-8be8-4616-909f-7cef4ad36b83}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{e2534d7a-8be8-4616-909f-7cef4ad36b83}">
+		<property name="isGlobal">
+			<value>true</value>
+		</property>
+		<property name="initialValue">
+			<value>1</value>
+		</property>
+	</object>
+</objects>

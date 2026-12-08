@@ -107,6 +107,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3773405600529971982}
   - component: {fileID: 8772020405101057606}
+  - component: {fileID: 4858934615315525586}
   m_Layer: 0
   m_Name: Prop_EmergencyLight
   m_TagString: Untagged
@@ -150,6 +151,19 @@ MonoBehaviour:
   emissionBoost: 6
   pulsesPerSecond: 1.2
   glitchChance: 0.015
+--- !u!114 &4858934615315525586
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4715463262149492740}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c972b91dca8f1be499236d00548020df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Hadal.Audio.AudioLoopEmitter
+  eventPath: event:/Ambience/LampBuzz
 --- !u!1001 &2563960259059655126
 PrefabInstance:
   m_ObjectHideFlags: 0

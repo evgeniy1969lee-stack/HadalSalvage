@@ -72,6 +72,7 @@ namespace Hadal.Tools
         public event Action ReloadStarted;
         public event Action<float> ReloadProgressChanged;
         public event Action ReloadCompleted;
+        public event Action<Vector3> Impacted;   // гарпун долетел до точки (звук удара)
 
         void Awake()
         {
@@ -197,6 +198,7 @@ namespace Hadal.Tools
 
                 flight = Flight.Stuck;
                 stuckUntil = Time.time + stuckTime;
+                Impacted?.Invoke(flightEnd);
                 // Unity перегружает == для разрушенных объектов; интерфейс проверяем через приведение.
                 if (target != null && !(target is UnityEngine.Object o && o == null))
                     target.TakeDamage(damage, flightEnd, shotDirection);

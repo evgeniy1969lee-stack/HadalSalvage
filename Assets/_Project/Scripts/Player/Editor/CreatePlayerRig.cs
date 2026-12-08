@@ -121,6 +121,7 @@ namespace Hadal.EditorTools.Dev2
             Task3ToolsBuilder.Add(root, camGo, cam, body, input);   // сонар, резак, флаер + селектор ЛКМ-инструментов
             patchTool = Task4ToolsBuilder.Add(root, camGo, input);  // заплатка скафандра + окно рюкзака
             Task6VisorBuilder.Add(root, camGo, cam);                 // стекло визора + строка O2/глубины
+            Task7AudioBuilder.Add(root);                             // дыхание и сердцебиение (FMOD)
         }
 
         static void BuildHud(GameObject root, PlayerInteractionRaycaster raycaster, PlayerInputReader input)
@@ -175,6 +176,7 @@ namespace Hadal.EditorTools.Dev2
             Task3ToolsBuilder.BuildSandbox(debugRoot.transform);
             Task4ToolsBuilder.BuildSandbox(debugRoot.transform);
             Task6VisorBuilder.BuildSandbox(debugRoot.transform);
+            Task7AudioBuilder.AddAmbience(debugRoot.transform);
             MakeButton(debugRoot.transform, mat, "Debug_TestButton_Wall", "Wall Button", new Vector3(-1.45f, 1.4f, 3f), new Vector3(0.08f, 0.25f, 0.25f));
             MakeButton(debugRoot.transform, mat, "Debug_TestButton_Crate", "Crate Button", new Vector3(0.7f, 0.5f, 6.57f), new Vector3(0.25f, 0.25f, 0.06f));
 

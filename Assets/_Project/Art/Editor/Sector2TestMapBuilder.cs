@@ -221,6 +221,7 @@ namespace Hadal.Art.Editor
             dbg.AddComponent<NoiseDebugGizmos>();
             Task4ToolsBuilder.BuildSandbox(dbg.transform);   // тестовый рюкзак (Tab, F8) и F9 «пробить скафандр»
             Task6VisorBuilder.BuildSandbox(dbg.transform);   // визор: F10 удар по стеклу, F11 слив O2, F12 брызги
+            Task7AudioBuilder.AddAmbience(dbg.transform);    // эмбиент бездны (FMOD)
         }
 
         // ------------------------------------------------------------------ помощники

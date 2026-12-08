@@ -230,6 +230,7 @@ MonoBehaviour:
   distance: 0.07
   margin: {x: 0.05, y: 0.08}
   lineHeight: 0.03
+  glow: 3
   normalColor: {r: 0.55, g: 0.95, b: 0.9, a: 0.85}
   warningColor: {r: 1, g: 0.55, b: 0.12, a: 1}
   criticalColor: {r: 1, g: 0.16, b: 0.08, a: 1}
@@ -6068,6 +6069,10 @@ GameObject:
   m_Component:
   - component: {fileID: 6473238769673899478}
   - component: {fileID: 5301603956147810481}
+  - component: {fileID: 2221101493077651082}
+  - component: {fileID: 5619864948857150091}
+  - component: {fileID: 5556304644841221166}
+  - component: {fileID: 7559308283712788865}
   m_Layer: 0
   m_Name: PlayerRig
   m_TagString: Untagged
@@ -6113,6 +6118,69 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Hadal.UI.InventoryScreenUI
   input: {fileID: 4902077912092658685}
   gridGap: 40
+--- !u!114 &2221101493077651082
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4284724587738822308}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 361c5fe7edf11fb40a27196f366fb9ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Hadal.Audio.PlayerAudioController
+  listener: {fileID: 0}
+  breathEvent: event:/Player/Breath
+  heartbeatEvent: event:/Player/Heartbeat
+  oxygenSmoothTime: 0.35
+  holdRiseTime: 2.5
+  holdFallTime: 1.2
+  leakEvent: event:/Player/SuitLeak
+--- !u!114 &5619864948857150091
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4284724587738822308}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1216a1d0f8b41cc468e5d49b8b85cf3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Hadal.Audio.ToolAudio
+  impactProbeRadius: 0.3
+  startupSilence: 0.5
+--- !u!114 &5556304644841221166
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4284724587738822308}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6ebf1e251d5d424da239d708d5f284b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Hadal.Audio.PlayerMovementAudio
+  controller: {fileID: 0}
+  strideLength: 1.1
+  minStepSpeed: 0.3
+  fullSwimSpeed: 4
+  swimSmoothTime: 0.25
+  startupSilence: 0.5
+--- !u!114 &7559308283712788865
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4284724587738822308}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 594049a08bea3e84b90391330b8a11cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Hadal.Audio.InteractionAudio
 --- !u!1 &4562161980108101185
 GameObject:
   m_ObjectHideFlags: 0

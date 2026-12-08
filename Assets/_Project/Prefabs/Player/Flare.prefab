@@ -111,6 +111,7 @@ GameObject:
   - component: {fileID: 4649417302159885994}
   - component: {fileID: 2820150442300821654}
   - component: {fileID: 6779487634434860971}
+  - component: {fileID: 3072950583813227846}
   m_Layer: 0
   m_Name: Flare
   m_TagString: Untagged
@@ -262,3 +263,16 @@ MonoBehaviour:
   sinkAcceleration: 2.6
   linearDrag: 2.2
   angularDrag: 3
+--- !u!114 &3072950583813227846
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6995603023132701248}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c972b91dca8f1be499236d00548020df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Hadal.Audio.AudioLoopEmitter
+  eventPath: event:/Tools/Flare/Burn

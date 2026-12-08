@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{1f1f675e-5bf5-4361-a7ca-284ef162c54c}">
+		<property name="name">
+			<value>Intensity</value>
+		</property>
+		<relationship name="folder">
+			<destination>{237d69a9-3bae-4064-b3f2-5a342af7e178}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{a2d6f0c9-0b7d-499c-885c-8b64ccbd3f54}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{a2d6f0c9-0b7d-499c-885c-8b64ccbd3f54}" />
+</objects>

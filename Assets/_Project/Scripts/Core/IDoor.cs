@@ -7,6 +7,9 @@ namespace Hadal.Core
     /// <summary>Дверь сектора. Заваренную дверь режет плазменный резак игрока.</summary>
     public interface IDoor
     {
+        /// <summary>Дверь открыта: через неё проходит и свет, и звук (EnemyAudioOcclusion). Совпадает с IDoor.IsOpen у Dev 1.</summary>
+        bool IsOpen { get; }
+
         /// <summary>Дверь заварена и поддаётся резаку.</summary>
         bool IsWelded { get; }
 

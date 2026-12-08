@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{fce91256-ba8f-4c10-9c80-e53f93f61d3c}">
+		<property name="assetPath">
+			<value>locker_enter.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>1.7</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{202e2378-e18a-432d-955c-dc6b09aafab9}</destination>
+		</relationship>
+	</object>
+</objects>

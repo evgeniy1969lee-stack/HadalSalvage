@@ -16,6 +16,7 @@ namespace Hadal.Player
         MaterialPropertyBlock block;
         float lastCutTime = -10f;
 
+        public bool IsOpen => opened;
         public bool IsWelded => !opened;
         public float Progress01 => Mathf.Clamp01(progress / secondsToCut);
 
