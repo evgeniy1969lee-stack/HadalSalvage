@@ -14,6 +14,10 @@ namespace Hadal.Audio
     {
         readonly HashSet<string> warned = new HashSet<string>();
 
+        /// <summary>По просьбе пользователя (2026-12-08) звучат ТОЛЬКО шаги. Поставь false — вернутся все звуки.</summary>
+        public static bool FootstepsOnly = true;
+        static bool Allowed(string eventPath) => !FootstepsOnly || eventPath == AudioEvents.Footstep;
+
         public bool IsReal => true;
         public Transform Listener { get; private set; }
 
@@ -30,10 +34,14 @@ namespace Hadal.Audio
             if (r != FMOD.RESULT.OK) WarnOnce("глобальный параметр " + name + ": " + r);
         }
 
-        public void PlayOneShot(string eventPath, Vector3 position) => RuntimeManager.PlayOneShot(eventPath, position);
+        public void PlayOneShot(string eventPath, Vector3 position)
+        {
+            if (Allowed(eventPath)) RuntimeManager.PlayOneShot(eventPath, position);
+        }
 
         public void PlayOneShot(string eventPath, Vector3 position, string parameter, float value)
         {
+            if (!Allowed(eventPath)) return;
             try
             {
                 EventInstance instance = RuntimeManager.CreateInstance(eventPath);
@@ -45,7 +53,8 @@ namespace Hadal.Audio
             catch (EventNotFoundException) { WarnOnce("нет события " + eventPath); }
         }
 
-        public IAudioEmitter CreateEmitter(string eventPath, Transform follow) => new FmodEmitter(this, eventPath, follow);
+        public IAudioEmitter CreateEmitter(string eventPath, Transform follow) =>
+            Allowed(eventPath) ? new FmodEmitter(this, eventPath, follow) : (IAudioEmitter)new NullEmitter(eventPath);
 
         public void SetBusVolume(string busPath, float linearGain)
         {
