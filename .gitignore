@@ -87,7 +87,6 @@ Desktop.ini
 *.blend1
 
 # FMOD Studio: собранные банки и пользовательские данные (банки пересобираются: fmodstudiocl -build)
-/FMODProject/HadalSalvage/Build/
 /FMODProject/HadalSalvage/.unsaved/
 /FMODProject/HadalSalvage/.user/
 /FMODProject/HadalSalvage/Cache/
@@ -95,10 +94,6 @@ Desktop.ini
 
 # FMOD for Unity: сторонний плагин, лицензия FMOD запрещает публичную раздачу. Каждый разработчик скачивает его сам
 # (fmod.com -> Download -> FMOD for Unity 2.03.15) и импортирует; пути настроятся автоматически (Tools/Hadal/Setup FMOD Paths).
-/Assets/Plugins/FMOD/
-/Assets/Plugins/FMOD.meta
-/Assets/Plugins.meta
-/Assets/Plugins/
 
 # Логи FMOD в корне проекта
 /fmod_editor.log
