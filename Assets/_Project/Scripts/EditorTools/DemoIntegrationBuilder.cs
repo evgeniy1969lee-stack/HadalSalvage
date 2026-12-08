@@ -69,6 +69,27 @@ namespace HadalSalvage.EditorTools
             BuildInternal(throwOnValidationError: false);
         }
 
+        [MenuItem("Hadal/Open Demo & Play")]
+        public static void OpenAndEnterPlayMode()
+        {
+            if (EditorApplication.isPlaying)
+            {
+                return;
+            }
+
+            EditorSceneManager.OpenScene(DemoScenePath, OpenSceneMode.Single);
+            EditorApplication.delayCall += () =>
+            {
+                Type gameViewType = Type.GetType("UnityEditor.GameView,UnityEditor");
+                if (gameViewType != null)
+                {
+                    EditorWindow.GetWindow(gameViewType).Focus();
+                }
+
+                EditorApplication.isPlaying = true;
+            };
+        }
+
         /// <summary>Batchmode entry point: fails fast with non-zero exit if any room validation check fails.</summary>
         public static void BuildAllFromBatch()
         {
