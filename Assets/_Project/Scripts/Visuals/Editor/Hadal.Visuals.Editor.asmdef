@@ -1,0 +1,23 @@
+{
+  "name": "Hadal.Visuals.Editor",
+  "rootNamespace": "Hadal.Visuals",
+  "references": [
+    "HadalSalvage.Core",
+    "HadalSalvage.Runtime",
+    "Hadal.Tools.Editor",
+    "Unity.TextMeshPro",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

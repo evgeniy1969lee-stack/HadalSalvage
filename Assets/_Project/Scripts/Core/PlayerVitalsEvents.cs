@@ -24,6 +24,28 @@ namespace HadalSalvage.Core
         /// <summary>Fired once when the player dies (O2 depleted or fatal trauma).</summary>
         public static event Action OnPlayerDied;
 
+        /// <summary>Request from player input/rig to start or stop holding breath.</summary>
+        public static event Action<bool> OnBreathHoldRequested;
+
+        /// <summary>True when PlayerVitalsRunner (or another handler) is subscribed to breath-hold requests.</summary>
+        public static bool HasBreathHoldListener => OnBreathHoldRequested != null;
+
+        /// <summary>Request from SuitPatchTool to repair suit leak and visor cracks.</summary>
+        public static event Action OnSuitPatchRequested;
+
+        /// <summary>True when PlayerVitalsRunner (or another handler) is subscribed to suit-patch requests.</summary>
+        public static bool HasSuitPatchListener => OnSuitPatchRequested != null;
+
+        public static void RequestBreathHold(bool hold)
+        {
+            OnBreathHoldRequested?.Invoke(hold);
+        }
+
+        public static void RequestSuitPatch()
+        {
+            OnSuitPatchRequested?.Invoke();
+        }
+
         public static void RaiseOxygenChanged(float oxygen)
         {
             OnOxygenChanged?.Invoke(oxygen);
@@ -57,6 +79,8 @@ namespace HadalSalvage.Core
             OnVisorDamageChanged = null;
             OnBreathHoldState = null;
             OnPlayerDied = null;
+            OnBreathHoldRequested = null;
+            OnSuitPatchRequested = null;
         }
     }
 }

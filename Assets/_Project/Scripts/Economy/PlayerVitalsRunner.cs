@@ -47,6 +47,8 @@ namespace HadalSalvage.Economy
 
         private void OnEnable()
         {
+            PlayerVitalsEvents.OnBreathHoldRequested += HandleBreathHoldRequested;
+            PlayerVitalsEvents.OnSuitPatchRequested += HandleSuitPatchRequested;
             if (_model != null)
             {
                 _model.OnBreathHoldPanicBroken += HandleBreathHoldPanicBroken;
@@ -55,6 +57,8 @@ namespace HadalSalvage.Economy
 
         private void OnDisable()
         {
+            PlayerVitalsEvents.OnBreathHoldRequested -= HandleBreathHoldRequested;
+            PlayerVitalsEvents.OnSuitPatchRequested -= HandleSuitPatchRequested;
             if (_model != null)
             {
                 _model.OnBreathHoldPanicBroken -= HandleBreathHoldPanicBroken;
@@ -118,6 +122,17 @@ namespace HadalSalvage.Economy
             {
                 _model.RefillOxygen(amount);
             }
+        }
+
+        private void HandleBreathHoldRequested(bool holding)
+        {
+            SetBreathHold(holding);
+        }
+
+        private void HandleSuitPatchRequested()
+        {
+            RepairSuitLeak();
+            RepairVisor();
         }
 
         private void HandleBreathHoldPanicBroken()

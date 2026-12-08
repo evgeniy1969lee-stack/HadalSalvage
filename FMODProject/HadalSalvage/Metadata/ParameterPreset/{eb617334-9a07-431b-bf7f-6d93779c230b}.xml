@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{eb617334-9a07-431b-bf7f-6d93779c230b}">
+		<property name="name">
+			<value>Leak</value>
+		</property>
+		<relationship name="folder">
+			<destination>{237d69a9-3bae-4064-b3f2-5a342af7e178}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{d9b9e6ef-4823-4800-a9d5-afe23851b0bb}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{d9b9e6ef-4823-4800-a9d5-afe23851b0bb}" />
+</objects>

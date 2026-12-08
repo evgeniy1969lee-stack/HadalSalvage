@@ -1,0 +1,28 @@
+{
+  "name": "Hadal.Player.Editor",
+  "rootNamespace": "Hadal.Player",
+  "references": [
+    "HadalSalvage.Core",
+    "HadalSalvage.Runtime",
+    "Hadal.Tools.Editor",
+    "Hadal.Audio.Editor",
+    "Hadal.UI.Editor",
+    "Hadal.Visuals.Editor",
+    "Unity.Cinemachine",
+    "Unity.InputSystem",
+    "Unity.TextMeshPro",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

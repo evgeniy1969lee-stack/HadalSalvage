@@ -7,5 +7,8 @@ namespace HadalSalvage.Core
     public interface IPlayerLightState
     {
         bool IsLightOn { get; }
+
+        /// <summary>Normalized emitted light intensity (0..1) factoring in battery level and flicker.</summary>
+        float EmittedIntensity01 { get; }
     }
 }

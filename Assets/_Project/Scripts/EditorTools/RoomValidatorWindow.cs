@@ -20,6 +20,8 @@ namespace HadalSalvage.EditorTools
         private const string RoomsFolder = PrefabsFolder + "/Rooms";
         private const string ArtFolder = PrefabsFolder + "/RoomArt";
         private const string ArtSuffix = "_Art";
+        private const string PropPrefix = "Prop_";
+        private const string RoomPrefix = "Room_";
         private const float CheckWidth = 64f;
         private const float ActionWidth = 105f;
         private static readonly string[] Columns = { "Metadata", "Bounds", "Sockets", "Floor", "Loot / Hide", "Scripts" };
@@ -52,7 +54,7 @@ namespace HadalSalvage.EditorTools
             int floorLayer = LayerMask.NameToLayer("NavMeshWalkable");
             var paths = AssetDatabase.FindAssets("t:Prefab", folders)
                 .Select(AssetDatabase.GUIDToAssetPath)
-                .Where(path => path.EndsWith(".prefab", StringComparison.OrdinalIgnoreCase))
+                .Where(path => path.EndsWith(".prefab", StringComparison.OrdinalIgnoreCase) && !IsIgnoredRoomArtPrefab(path))
                 .OrderBy(path => path, StringComparer.Ordinal);
             foreach (string path in paths)
             {
@@ -77,7 +79,7 @@ namespace HadalSalvage.EditorTools
 
                 using (new EditorGUI.DisabledScope(wrapperName == null))
                 {
-                    if (GUILayout.Button(new GUIContent("Auto-Wrap RoomArt", "Select a Room_*_Art.prefab in RoomArt."), GUILayout.Width(150f)))
+                    if (GUILayout.Button(new GUIContent("Auto-Wrap RoomArt", "Select a room prefab (Corridor_*, Room_*, with or without _Art) in Prefabs/RoomArt."), GUILayout.Width(150f)))
                     {
                         WrapSelected(selected, wrapperName);
                     }
@@ -136,6 +138,42 @@ namespace HadalSalvage.EditorTools
             }
         }
 
+        internal static bool IsIgnoredRoomArtPrefab(string assetPath)
+        {
+            if (string.IsNullOrEmpty(assetPath) ||
+                !assetPath.StartsWith(ArtFolder + "/", StringComparison.OrdinalIgnoreCase))
+            {
+                return false;
+            }
+
+            string fileName = Path.GetFileNameWithoutExtension(assetPath);
+            return fileName.StartsWith(PropPrefix, StringComparison.OrdinalIgnoreCase);
+        }
+
+        internal static string GetWrapperNameForAssetPath(string path)
+        {
+            if (string.IsNullOrEmpty(path) ||
+                !path.StartsWith(ArtFolder + "/", StringComparison.OrdinalIgnoreCase) ||
+                !path.EndsWith(".prefab", StringComparison.OrdinalIgnoreCase) ||
+                IsIgnoredRoomArtPrefab(path))
+            {
+                return null;
+            }
+
+            string name = Path.GetFileNameWithoutExtension(path);
+            if (name.EndsWith(ArtSuffix, StringComparison.OrdinalIgnoreCase))
+            {
+                name = name.Substring(0, name.Length - ArtSuffix.Length);
+            }
+
+            if (string.IsNullOrEmpty(name) || string.Equals(name, RoomPrefix, StringComparison.OrdinalIgnoreCase))
+            {
+                return null;
+            }
+
+            return name.StartsWith(RoomPrefix, StringComparison.Ordinal) ? name : RoomPrefix + name;
+        }
+
         private static string GetWrapperName(GameObject source)
         {
             if (source == null)
@@ -144,19 +182,12 @@ namespace HadalSalvage.EditorTools
             }
 
             string path = AssetDatabase.GetAssetPath(source);
-            if (string.IsNullOrEmpty(path) ||
-                !path.StartsWith(ArtFolder + "/", StringComparison.OrdinalIgnoreCase) ||
-                !path.EndsWith(".prefab", StringComparison.OrdinalIgnoreCase) ||
-                AssetDatabase.LoadAssetAtPath<GameObject>(path) != source)
+            if (string.IsNullOrEmpty(path) || AssetDatabase.LoadAssetAtPath<GameObject>(path) != source)
             {
                 return null;
             }
 
-            string name = Path.GetFileNameWithoutExtension(path);
-            return name.StartsWith("Room_", StringComparison.Ordinal) &&
-                   name.EndsWith(ArtSuffix, StringComparison.Ordinal) && name.Length > "Room__Art".Length
-                ? name.Substring(0, name.Length - ArtSuffix.Length)
-                : null;
+            return GetWrapperNameForAssetPath(path);
         }
 
         private void WrapSelected(GameObject source, string wrapperName)

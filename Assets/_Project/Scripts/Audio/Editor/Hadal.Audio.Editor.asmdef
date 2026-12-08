@@ -1,0 +1,22 @@
+{
+  "name": "Hadal.Audio.Editor",
+  "rootNamespace": "Hadal.Audio",
+  "references": [
+    "HadalSalvage.Core",
+    "HadalSalvage.Runtime",
+    "Hadal.Tools.Editor",
+    "FMODUnity",
+    "FMODUnityEditor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

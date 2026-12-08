@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="EventFolder" id="{05c7708a-637a-4b45-901a-52dc11646509}">
+		<property name="name">
+			<value>Flashlight</value>
+		</property>
+		<relationship name="folder">
+			<destination>{ca32ce6d-96d7-43eb-96bd-e74ddd2ce18e}</destination>
+		</relationship>
+	</object>
+</objects>

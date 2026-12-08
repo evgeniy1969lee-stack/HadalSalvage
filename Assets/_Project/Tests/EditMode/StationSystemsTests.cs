@@ -264,6 +264,7 @@ namespace HadalSalvage.Tests.EditMode
         private sealed class LightAndDamageReceiver : IPlayerLightState, IDamageable
         {
             public bool IsLightOn { get; set; }
+            public float EmittedIntensity01 => IsLightOn ? 1f : 0f;
             public int Hits { get; private set; }
 
             public void TakeDamage(DamageType type, float amount, Vector3 hitPoint) => Hits++;

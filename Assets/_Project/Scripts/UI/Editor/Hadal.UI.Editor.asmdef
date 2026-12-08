@@ -1,0 +1,21 @@
+{
+  "name": "Hadal.UI.Editor",
+  "rootNamespace": "Hadal.UI",
+  "references": [
+    "HadalSalvage.Core",
+    "HadalSalvage.Runtime",
+    "Hadal.Tools.Editor",
+    "Unity.TextMeshPro"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
