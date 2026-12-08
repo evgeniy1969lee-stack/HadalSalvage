@@ -143,7 +143,6 @@ namespace Hadal.UI
             MenuUIKit.Button(col.transform, "Выйти из игры", -1f, 64f, Quit, 28);
             MenuUIKit.Text(col.transform, "Esc / Start — продолжить", 18, MenuUIKit.PhosphorDim, TextAnchor.MiddleCenter);
 
-            MenuUIKit.Scanlines(panel.transform, 0.08f);
             window.SetActive(false);
         }
     }

@@ -54,8 +54,7 @@ namespace Hadal.UI
             label = InventoryUIKit.Label(rt, "Label", 13, TextAnchor.LowerLeft, Color.white, Vector2.zero, Vector2.zero);
             InventoryUIKit.Stretch(label.rectTransform, 4f);
             label.enableAutoSizing = true; label.fontSizeMin = 8; label.fontSizeMax = 14;
-            // Тёмная подложка букв средствами TMP (Outline-компонент uGUI на TMP не работает).
-            label.outlineWidth = 0.25f; label.outlineColor = new Color32(0, 0, 0, 230);
+            label.fontStyle = FontStyles.Bold;   // контур TMP здесь падал (материал шрифта ещё не создан), жирность читается на иконке не хуже
         }
 
         /// <summary>Подгоняет размер и содержимое под предмет; <paramref name="step"/> = клетка + зазор.</summary>

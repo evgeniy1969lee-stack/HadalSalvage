@@ -15,7 +15,7 @@ namespace Hadal.UI
     public static class MenuUIKit
     {
         public static readonly Color Phosphor = new Color(0.45f, 1f, 0.62f, 1f);
-        public static readonly Color PhosphorDim = new Color(0.3f, 0.7f, 0.45f, 0.85f);
+        public static readonly Color PhosphorDim = new Color(0.66f, 0.95f, 0.76f, 1f);
         public static readonly Color Amber = new Color(1f, 0.76f, 0.3f, 1f);
         public static readonly Color Alarm = new Color(1f, 0.38f, 0.28f, 1f);
         // Окна — строго непрозрачные: в Linear-пространстве альфа 0.9 у тёмной панели на глаз даёт ~50% прозрачности.

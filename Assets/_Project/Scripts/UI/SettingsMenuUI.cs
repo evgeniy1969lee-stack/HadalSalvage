@@ -152,7 +152,7 @@ namespace Hadal.UI
             sensitivity = SliderRow(left.transform, "Чувствительность", GameSettings.MinSensitivity, GameSettings.MaxSensitivity, false, out sensitivityValue);
             fov = SliderRow(left.transform, "Поле зрения (FOV)", GameSettings.MinFov, GameSettings.MaxFov, true, out fovValue);
             var invRow = MenuUIKit.Row(left.transform, "InvertY", 40f);
-            MenuUIKit.Text(invRow.transform, "Инверсия оси Y", 22, MenuUIKit.PhosphorDim, TextAnchor.MiddleLeft, 260f);
+            MenuUIKit.Text(invRow.transform, "Инверсия оси Y", 24, MenuUIKit.PhosphorDim, TextAnchor.MiddleLeft, 260f);
             invertY = MenuUIKit.Toggle(invRow.transform, 34f);
             invertY.onValueChanged.AddListener(_ => OnValueChanged());
 
@@ -176,7 +176,6 @@ namespace Hadal.UI
             MenuUIKit.Button(bottom.transform, "По умолчанию", 300f, 56f, ResetDefaults, 26);
             MenuUIKit.Text(bottom.transform, "Esc / B — назад", 20, MenuUIKit.PhosphorDim, TextAnchor.MiddleRight);
 
-            MenuUIKit.Scanlines(panel.transform, 0.08f);
             window.SetActive(false);
         }
 
@@ -185,9 +184,9 @@ namespace Hadal.UI
         Slider SliderRow(Transform parent, string label, float min, float max, bool whole, out TMP_Text value)
         {
             var row = MenuUIKit.Row(parent, label, 40f);
-            MenuUIKit.Text(row.transform, label, 22, MenuUIKit.PhosphorDim, TextAnchor.MiddleLeft, 260f);
+            MenuUIKit.Text(row.transform, label, 24, MenuUIKit.PhosphorDim, TextAnchor.MiddleLeft, 260f);
             Slider s = MenuUIKit.Slider(row.transform, min, max, whole, 290f);
-            value = MenuUIKit.Text(row.transform, string.Empty, 22, MenuUIKit.Phosphor, TextAnchor.MiddleRight, 120f);
+            value = MenuUIKit.Text(row.transform, string.Empty, 24, MenuUIKit.Phosphor, TextAnchor.MiddleRight, 130f);
             s.onValueChanged.AddListener(_ => OnValueChanged());
             return s;
         }

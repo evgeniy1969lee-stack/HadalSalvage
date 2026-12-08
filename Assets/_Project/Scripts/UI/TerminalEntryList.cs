@@ -88,7 +88,7 @@ namespace Hadal.UI
         EntryRow CreateRow(int index)
         {
             var row = new EntryRow();
-            row.Button = MenuUIKit.Button(content, string.Empty, -1f, 112f, () => row.OnClick?.Invoke());
+            row.Button = MenuUIKit.Button(content, string.Empty, -1f, 126f, () => row.OnClick?.Invoke());
             row.Button.name = "Entry_" + index;
             Transform rt = row.Button.transform;
             UnityEngine.Object.Destroy(rt.Find("Label").gameObject);   // вместо одной подписи — своя раскладка
@@ -98,8 +98,8 @@ namespace Hadal.UI
             var top = MenuUIKit.Row(col.transform, "Top", 32f);
             row.Title = MenuUIKit.Text(top.transform, string.Empty, 24, MenuUIKit.Phosphor);
             row.Price = MenuUIKit.Text(top.transform, string.Empty, 24, MenuUIKit.Phosphor, TextAnchor.MiddleRight, 220f);
-            row.Details = MenuUIKit.Text(col.transform, string.Empty, 19, MenuUIKit.PhosphorDim);
-            row.Note = MenuUIKit.Text(col.transform, string.Empty, 18, MenuUIKit.PhosphorDim);
+            row.Details = MenuUIKit.Text(col.transform, string.Empty, 22, MenuUIKit.PhosphorDim);
+            row.Note = MenuUIKit.Text(col.transform, string.Empty, 21, MenuUIKit.PhosphorDim);
             return row;
         }
     }

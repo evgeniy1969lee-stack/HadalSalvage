@@ -89,7 +89,7 @@ namespace Hadal.UI
             var row = new Row();
             var h = MenuUIKit.Row(content, "Key_" + index, 40f);
             row.Root = h.gameObject;
-            row.Label = MenuUIKit.Text(h.transform, string.Empty, 20, MenuUIKit.PhosphorDim);
+            row.Label = MenuUIKit.Text(h.transform, string.Empty, 22, MenuUIKit.PhosphorDim);
             row.Button = MenuUIKit.Button(h.transform, string.Empty, 230f, 40f, () => StartRebind(row), 20);
             row.Value = row.Button.GetComponentInChildren<TMP_Text>();
             return row;

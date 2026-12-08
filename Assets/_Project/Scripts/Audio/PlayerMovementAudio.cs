@@ -32,10 +32,7 @@ namespace Hadal.Audio
             sound = AudioService.Current;
             enabledAt = Time.time;
             if (controller != null) { controller.ModeChanged += OnModeChanged; controller.DashPerformed += OnDash; }
-            swim = sound.CreateEmitter(AudioEvents.SwimMove, transform);
-            sentSwim = -1f;
-            swim.SetParameter(AudioParams.Speed, 0f);
-            swim.Start();
+            // Шум воды при плавании выключен по просьбе (звук «внутри корпуса»): петля SwimMove не запускается.
         }
 
         void OnDisable()
@@ -75,6 +72,7 @@ namespace Hadal.Audio
             swimLevel = Mathf.SmoothDamp(swimLevel, target, ref swimVelocity, swimSmoothTime);
             if (Mathf.Abs(swimLevel - sentSwim) < 0.005f && swimLevel > 0f) return;
             sentSwim = swimLevel;
+            if (swim == null) return;
             swim.SetParameter(AudioParams.Speed, swimLevel);
         }
 
@@ -84,6 +82,6 @@ namespace Hadal.Audio
             sound.PlayOneShot(mode == LocomotionMode.MagBoots ? AudioEvents.BootsOn : AudioEvents.BootsOff, controller.transform.position);
         }
 
-        void OnDash() => sound.PlayOneShot(AudioEvents.SwimDash, controller.transform.position);
+        void OnDash() { }   // звук рывка был «водяным» — убран
     }
 }

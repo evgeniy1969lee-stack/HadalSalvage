@@ -28,11 +28,7 @@ namespace Hadal.Audio
         [SerializeField] Cue[] cues =
         {
             new Cue { name = "Треск корпуса", eventPath = AudioEvents.HullCreak, weight = 3f, distance = new Vector2(5f, 20f), verticalSpread = 0.6f },
-            new Cue { name = "Пузыри", eventPath = AudioEvents.Bubbles, weight = 2f, distance = new Vector2(4f, 14f), verticalSpread = 1f },
-            new Cue { name = "Далёкий гул", eventPath = AudioEvents.DistantRumble, weight = 2f, distance = new Vector2(40f, 90f), verticalSpread = 0.3f },
             new Cue { name = "Стук металла", eventPath = AudioEvents.MetalKnock, weight = 2f, distance = new Vector2(8f, 35f), verticalSpread = 0.4f },
-            new Cue { name = "Капли", eventPath = AudioEvents.Drips, weight = 2f, distance = new Vector2(2f, 9f), verticalSpread = 0.8f },
-            new Cue { name = "Зов Левиафана", eventPath = AudioEvents.LeviathanCall, weight = 0.6f, distance = new Vector2(60f, 150f), verticalSpread = 0.3f },
         };
         [SerializeField, Tooltip("Играть треск корпуса вместе с StructuralStrain (провал света, толчок камеры).")] bool syncWithStructuralStrain = true;
         [SerializeField, Min(0f), Tooltip("После толчка корпуса следующий случайный звук не раньше, чем через столько секунд.")] float quietAfterStrain = 8f;

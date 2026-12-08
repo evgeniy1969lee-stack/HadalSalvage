@@ -237,10 +237,9 @@ namespace Hadal.UI
 
             list = new TerminalEntryList(root.transform, 590f);
             dive = MenuUIKit.Button(root.transform, "НАЧАТЬ СПУСК", -1f, 60f, Dive, 30);
-            hint = MenuUIKit.Text(root.transform, string.Empty, 20, MenuUIKit.PhosphorDim);
-            status = MenuUIKit.Text(root.transform, string.Empty, 22, MenuUIKit.Phosphor);
+            hint = MenuUIKit.Text(root.transform, string.Empty, 22, MenuUIKit.PhosphorDim);
+            status = MenuUIKit.Text(root.transform, string.Empty, 24, MenuUIKit.Phosphor);
 
-            MenuUIKit.Scanlines(screen.transform, 0.14f);
             window.SetActive(false);
         }
     }

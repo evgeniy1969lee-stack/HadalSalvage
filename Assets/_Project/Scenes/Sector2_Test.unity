@@ -286,6 +286,68 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &21810098
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 21810100}
+  - component: {fileID: 21810099}
+  m_Layer: 0
+  m_Name: Audio_Ambience
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &21810099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 21810098}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b2fd97a673aed04d88c5032f7d18b2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Hadal.Audio.AudioAmbienceDirector
+  interval: {x: 8, y: 25}
+  firstDelay: {x: 3, y: 6}
+  bedEvents:
+  - event:/Ambience/AbyssBed
+  - event:/Ambience/StationHum
+  cues:
+  - name: "\u0422\u0440\u0435\u0441\u043A \u043A\u043E\u0440\u043F\u0443\u0441\u0430"
+    eventPath: event:/Ambience/HullCreak
+    weight: 3
+    distance: {x: 5, y: 20}
+    verticalSpread: 0.6
+  - name: "\u0421\u0442\u0443\u043A \u043C\u0435\u0442\u0430\u043B\u043B\u0430"
+    eventPath: event:/Ambience/MetalKnock
+    weight: 2
+    distance: {x: 8, y: 35}
+    verticalSpread: 0.4
+  syncWithStructuralStrain: 1
+  quietAfterStrain: 8
+--- !u!4 &21810100
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 21810098}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &24487435
 GameObject:
   m_ObjectHideFlags: 0
@@ -372,88 +434,6 @@ Transform:
   - {fileID: 1447343638}
   - {fileID: 629670596}
   - {fileID: 1247595999}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &37765031
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 37765033}
-  - component: {fileID: 37765032}
-  m_Layer: 0
-  m_Name: Audio_Ambience
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &37765032
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 37765031}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0b2fd97a673aed04d88c5032f7d18b2d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Hadal.Audio.AudioAmbienceDirector
-  interval: {x: 8, y: 25}
-  firstDelay: {x: 3, y: 6}
-  bedEvents:
-  - event:/Ambience/AbyssBed
-  - event:/Ambience/StationHum
-  cues:
-  - name: "\u0422\u0440\u0435\u0441\u043A \u043A\u043E\u0440\u043F\u0443\u0441\u0430"
-    eventPath: event:/Ambience/HullCreak
-    weight: 3
-    distance: {x: 5, y: 20}
-    verticalSpread: 0.6
-  - name: "\u041F\u0443\u0437\u044B\u0440\u0438"
-    eventPath: event:/Ambience/Bubbles
-    weight: 2
-    distance: {x: 4, y: 14}
-    verticalSpread: 1
-  - name: "\u0414\u0430\u043B\u0451\u043A\u0438\u0439 \u0433\u0443\u043B"
-    eventPath: event:/Ambience/DistantRumble
-    weight: 2
-    distance: {x: 40, y: 90}
-    verticalSpread: 0.3
-  - name: "\u0421\u0442\u0443\u043A \u043C\u0435\u0442\u0430\u043B\u043B\u0430"
-    eventPath: event:/Ambience/MetalKnock
-    weight: 2
-    distance: {x: 8, y: 35}
-    verticalSpread: 0.4
-  - name: "\u041A\u0430\u043F\u043B\u0438"
-    eventPath: event:/Ambience/Drips
-    weight: 2
-    distance: {x: 2, y: 9}
-    verticalSpread: 0.8
-  - name: "\u0417\u043E\u0432 \u041B\u0435\u0432\u0438\u0430\u0444\u0430\u043D\u0430"
-    eventPath: event:/Ambience/LeviathanCall
-    weight: 0.6
-    distance: {x: 60, y: 150}
-    verticalSpread: 0.3
-  syncWithStructuralStrain: 1
-  quietAfterStrain: 8
---- !u!4 &37765033
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 37765031}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &67868530
@@ -74151,5 +74131,5 @@ SceneRoots:
   - {fileID: 1544155279}
   - {fileID: 1477708519}
   - {fileID: 1748716800}
-  - {fileID: 37765033}
   - {fileID: 24487439}
+  - {fileID: 21810100}
